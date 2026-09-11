@@ -280,7 +280,7 @@ ${related.length ? `<section class="sheet" style="margin-top:64px;border-top:1px
 
 // ── 홈 ─────────────────────────────────────────────────
 export function homePage(all, byDesk, now) {
-  const lead = all[0];
+  const lead = all.find((d) => d.data.lead === "true") || all[0]; // frontmatter lead: true 로 편집자가 고른다
   const month = now.getMonth();
   const thisMonth = all.filter((d) => d.data.date.slice(0, 7) === now.toISOString().slice(0, 7));
   return `<div class="sheet">
