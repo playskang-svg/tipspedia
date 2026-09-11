@@ -1,8 +1,10 @@
 import { site, desks, infoPages } from "../site.config.mjs";
 import { esc } from "./lib/content.mjs";
+import { KO_MONTHS, koDate, solarTerm } from "./lib/korean-date.mjs";
 
-const MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
-const MON3 = MONTHS.map((m) => m.slice(0, 3));
+// 낙관 — 붉은 인주 도장. 데스크 낙관은 오방색을 쓴다.
+const seal = (ch, color = "", cls = "") => `<span class="seal${cls ? ` ${cls}` : ""}"${color ? ` style="--seal:${color}"` : ""} aria-hidden="true">${ch}</span>`;
+export const deskSeal = (desk, cls = "") => seal(desk.seal, desk.color, cls);
 
 export const deskOf = (key) => desks.find((d) => d.key === key);
 export const urlOf = (doc) => `/${doc.data.desk}/${doc.data.slug}`;
@@ -19,8 +21,9 @@ function isoWeek(d) {
 // ── 이미지 ─────────────────────────────────────────────
 function img(doc, w, cls = "", eager = false) {
   const { image, imageAlt } = doc.data;
-  const code = deskOf(doc.data.desk)?.code || "TIPS";
-  if (!image) return `<div class="ph ${cls}" aria-hidden="true"><span class="ph-code">${code}</span></div>`;
+  const desk = deskOf(doc.data.desk);
+  // 사진이 없으면 창살 무늬 위에 데스크 낙관과 이름을 찍는다
+  if (!image) return `<div class="ph lattice ${cls}" aria-hidden="true"><span class="ph-mark">${desk ? deskSeal(desk, "lg") : ""}<b>${desk?.label || site.name}</b><span class="ph-code">${desk?.code || "TIPS"}</span></span></div>`;
   const u = (x) => `${image}${image.includes("?") ? "&" : "?"}auto=format&fit=crop&w=${x}&q=72`;
   return `<div class="ph ${cls}"><img src="${u(w)}" srcset="${u(Math.round(w / 2))} ${Math.round(w / 2)}w, ${u(w)} ${w}w, ${u(w * 2)} ${w * 2}w" sizes="(max-width: 760px) 100vw, ${w}px" alt="${esc(imageAlt || "")}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 }
@@ -36,13 +39,14 @@ export function layout({ path, title, description, body, current, type = "websit
   const pageTitle = title === site.title ? title : `${title} | ${site.name}`;
   const canonical = abs(path);
   const ogImage = doc?.data.image ? `${doc.data.image}?auto=format&fit=crop&w=1200&h=630&q=75` : "";
-  const week = String(isoWeek(now)).padStart(2, "0");
-  const today = `${String(now.getDate()).padStart(2, "0")} ${MON3[now.getMonth()]} ${now.getFullYear()}`;
+  const week = isoWeek(now);
+  const today = `${koDate(now)} · ${solarTerm(now)}`;
   const ld = [
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: site.name,
+      alternateName: [site.latin.join(""), `${site.name} ${site.subtitle}`],
       url: site.url,
       inLanguage: "ko-KR",
       potentialAction: { "@type": "SearchAction", target: `${site.url}/search?q={q}`, "query-input": "required name=q" },
@@ -71,15 +75,16 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n<meta name="t
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=${now.getTime().toString(36)}">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n")}
 </head>
 <body>
 <a class="sr-only" href="#main">본문 바로가기</a>
-<div class="util"><div class="wrap"><span>TIPSPEDIA / ISSUE ${week}</span><span class="mid">${site.tagline}</span><span>${today}</span></div></div>
+<div class="saekdong" aria-hidden="true"></div>
+<div class="util"><div class="wrap"><span>TIPSPEDIA · 제${week}호</span><span class="mid">${site.tagline}</span><span>${today}</span></div></div>
 <header class="masthead"><div class="wrap">
-  <a class="logo" href="/" aria-label="${site.name} 홈"><b>${site.latin[0]}</b><i>${site.latin[1]}</i></a>
+  <a class="brand" href="/" aria-label="${site.name} ${site.subtitle} 홈"><span class="logo"><b>${site.latin[0]}</b><i>${site.latin[1]}</i></span>${seal("꿀<br>팁", "", "logo-seal")}<span class="subtitle">${site.subtitle}</span></a>
   <nav class="nav" aria-label="데스크">${desks.map((d) => `<a href="/${d.key}"${current === d.key ? ' aria-current="page"' : ""}>${d.label}</a>`).join("")}</nav>
   <div class="tools"><a href="/search">SEARCH</a></div>
 </div></header>
@@ -88,12 +93,12 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap">
   <div class="grid">
-    <div><span class="label ink">TIPSPEDIA</span><p class="brand-line">${esc(site.statement).replace("\n", "<br>")}</p></div>
+    <div><span class="label ink">TIPSPEDIA · ${site.subtitle}</span><p class="brand-line">${esc(site.statement).replace("\n", "<br>")}</p></div>
     <div><span class="label ink">DESKS</span><ul>${desks.map((d) => `<li><a href="/${d.key}">${d.label}</a></li>`).join("")}</ul></div>
     <div><span class="label ink">INFORMATION</span><ul>${infoPages.map((p) => `<li><a href="/${p.slug}">${p.label}</a></li>`).join("")}</ul></div>
     <div class="rss"><span class="label ink">SUBSCRIBE</span><p>새 글이 올라오면 RSS 리더에서 바로 받아 볼 수 있습니다.</p><a class="feed" href="/rss.xml">tipspedia.kr/rss.xml<span>RSS ↗</span></a></div>
   </div>
-  <div class="bar"><span>© ${now.getFullYear()} ${site.latin.join("")}</span><span>SEOUL · KOREA</span><span><a href="/privacy">PRIVACY</a> · <a href="/terms">TERMS</a></span></div>
+  <div class="bar"><span>© ${now.getFullYear()} ${site.latin.join("")}</span><span class="ko">대한민국 서울 ${seal("팁", "", "sm")}</span><span><a href="/privacy">PRIVACY</a> · <a href="/terms">TERMS</a></span></div>
 </div></footer>
 </body>
 </html>
@@ -131,8 +136,8 @@ const listFoot = (desk, page, pages, total) => `<div class="list-foot"><span cla
 // ── 데스크 목록 5종 ─────────────────────────────────────
 function deskHead(desk, items, total) {
   const latest = items[0]?.data.date || "";
-  return `<section class="row head">
-  <span class="label">${desk.no} / ${desk.code} DESK</span>
+  return `<section class="row head" style="--desk:${desk.color}">
+  <span class="label">${deskSeal(desk)} ${desk.no} / ${desk.code} DESK</span>
   <h1 class="display">${esc(desk.heading)}</h1>
   <div><p class="desc">${esc(desk.lede)}</p>
   <div class="stats"><div><span class="label muted">문서</span><b>${total}</b></div><div><span class="label muted">최근 확인</span><b>${esc(latest)}</b></div></div></div>
@@ -285,7 +290,7 @@ export function homePage(all, byDesk, now) {
   const thisMonth = all.filter((d) => d.data.date.slice(0, 7) === now.toISOString().slice(0, 7));
   return `<div class="sheet">
 <section class="row head">
-  <span class="label">TIPSPEDIA / NEWSROOM</span>
+  <span class="label">${site.subtitle} / NEWSROOM</span>
   <h1 class="display">몰라서 놓친 돈과 권리를 확인해서 알려드립니다.</h1>
   <div><p class="desc">${esc(site.description)}</p>
   <div class="stats"><div><span class="label muted">발행</span><b>${all.length}편</b></div><div><span class="label muted">데스크</span><b>${desks.length}</b></div><div><span class="label muted">원칙</span><b>출처 공개</b></div></div></div>
@@ -298,11 +303,11 @@ ${lead ? `<section class="row lead">
 </section>` : ""}
 <section class="row sec-title"><span class="label">FIVE DESKS</span><h2>다섯 개의 데스크</h2></section>
 <section class="row cols" style="--n:5">
-${desks.map((d) => `<div class="desk-col"><span class="label">${d.no}</span><h3 class="lg"><a href="/${d.key}">${d.label}</a></h3><p>${esc(d.lede)}</p>
+${desks.map((d) => `<div class="desk-col" style="--desk:${d.color}"><span class="label">${deskSeal(d)} ${d.no}</span><h3 class="lg"><a href="/${d.key}">${d.label}</a></h3><p>${esc(d.lede)}</p>
 <ul class="picks">${(byDesk[d.key] || []).slice(0, 2).map((x) => `<li><a href="${urlOf(x)}"><span class="meta">${esc(x.data.date)}</span><b>${esc(x.data.title)}</b></a></li>`).join("")}</ul>
 <p style="margin-top:14px"><a class="more" href="/${d.key}">All ${d.code}</a></p></div>`).join("")}
 </section>
-<a class="row month" href="/archive"><span class="mm">${String(month + 1).padStart(2, "0")}</span><span class="mt"><b>${MONTHS[month]}</b><span>이번 달 새로 확인한 생활 기록</span></span><span class="label ink cnt">${thisMonth.length} FILES</span></a>
+<a class="row month" href="/archive"><span class="mm">${String(month + 1).padStart(2, "0")}</span><span class="mt"><b>${KO_MONTHS[month]} <small>${solarTerm(now)} 무렵</small></b><span>이번 달 새로 확인한 생활 기록</span></span><span class="label ink cnt">${thisMonth.length} FILES</span></a>
 <section class="row sec-title"><span class="label">EDITORIAL STANDARDS</span><h2>네 가지 기준</h2></section>
 <section class="row cols" style="--n:4">
 ${STANDARDS.map((s, i) => `<div><span class="label">0${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}
@@ -328,7 +333,14 @@ export function aboutPage(byDesk) {
 <section class="row sec-title"><span class="label">EDITORIAL PRINCIPLES</span><h2>기록의 네 가지 기준</h2></section>
 <section class="row cols" style="--n:4">${STANDARDS.map((s, i) => `<div><span class="label">0${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}</section>
 <section class="row sec-title"><span class="label">FIVE DESKS</span><h2>서로 다른 다섯 개의 데스크</h2></section>
-<section class="row cols" style="--n:5">${desks.map((d) => `<a href="/${d.key}"><span class="label">${d.no}</span><h3 class="lg">${d.label}</h3><p>${esc(d.lede)}</p><p style="margin-top:14px"><span class="meta">${(byDesk[d.key] || []).length} FILES</span></p></a>`).join("")}</section>
+<section class="row cols" style="--n:5">${desks.map((d) => `<a href="/${d.key}" style="--desk:${d.color}"><span class="label">${deskSeal(d)} ${d.no}</span><h3 class="lg">${d.label}</h3><p>${esc(d.lede)}</p><p style="margin-top:14px"><span class="meta">${(byDesk[d.key] || []).length} FILES</span></p></a>`).join("")}</section>
+<section class="row sec-title"><span class="label">OPERATION</span><h2>누가, 어떻게 운영하나</h2></section>
+<section class="row cols" style="--n:4">
+  <div><span class="label">운영</span><h3>${site.author}</h3><p>${site.name}(${site.url.replace("https://", "")})는 편집팀이 직접 운영하는 독립 생활정보 매체입니다. 특정 기관·기업과 제휴하지 않습니다.</p></div>
+  <div><span class="label">개설</span><h3>2026년 9월</h3><p>다섯 데스크의 글을 공식 출처로 확인해 발행하고, 제도가 바뀌면 고친 날짜를 남깁니다.</p></div>
+  <div><span class="label">작성 방식</span><h3>확인 후 발행</h3><p>자료 조사와 초안에 AI 도구를 쓰되, 금액·기한·절차는 공식 페이지를 열어 확인한 것만 싣습니다. 자세한 기준은 <a href="/editorial">편집 원칙</a>에 있습니다.</p></div>
+  <div><span class="label">연락</span><h3><a href="mailto:${site.email}">${site.email}</a></h3><p>정정·제보·문의는 메일로 받습니다. 개별 법률·금융 상담은 하지 않고 공식 창구를 안내합니다.</p></div>
+</section>
 <section class="row contact"><span class="label">CONTACT</span><h2>제보와 정정 요청</h2><p>바뀐 제도, 틀린 내용, 다뤘으면 하는 주제를 알려 주세요. 확인 절차를 거쳐 반영합니다.</p><a class="more" href="/contact">문의하기</a></section>
 </div>`;
 }
@@ -347,7 +359,7 @@ export function archivePage(all) {
 ${months.map((ym) => {
     const items = all.filter((d) => d.data.date.startsWith(ym));
     const m = Number(ym.slice(5, 7)) - 1;
-    return `<section id="y${ym.slice(0, 4)}"><div class="row month"><span class="mm">${ym.slice(5, 7)}</span><span class="mt"><b>${MONTHS[m]}</b><span>${ym.slice(0, 4)}년 ${m + 1}월 발행 문서</span></span><span class="label ink cnt">${items.length} FILES</span></div>
+    return `<section id="y${ym.slice(0, 4)}"><div class="row month"><span class="mm">${ym.slice(5, 7)}</span><span class="mt"><b>${KO_MONTHS[m]}</b><span>${ym.slice(0, 4)}년 ${m + 1}월 발행 문서</span></span><span class="label ink cnt">${items.length} FILES</span></div>
 <div class="row cols" style="--n:5">${desks.map((dk) => `<div class="desk-col"><span class="label">${dk.no} / ${dk.label}</span><ul class="picks">${items.filter((x) => x.data.desk === dk.key).map((x) => `<li><a href="${urlOf(x)}"><span class="meta">${esc(x.data.date)}</span><b>${esc(x.data.title)}</b></a></li>`).join("") || '<li><span class="meta">—</span></li>'}</ul></div>`).join("")}</div></section>`;
   }).join("\n")}
 </div>`;
