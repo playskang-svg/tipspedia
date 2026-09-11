@@ -1,0 +1,15 @@
+{
+  "name": "tipspedia",
+  "private": true,
+  "type": "module",
+  "description": "팁스피디아(tipspedia.kr) — 생활꿀팁·생활정보 뉴스룸. 의존성 없는 정적 빌드 → Firebase Hosting",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "serve": "node scripts/serve.mjs",
+    "deploy": "node scripts/build.mjs --check && firebase deploy --only hosting --project tipspedia-kr"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

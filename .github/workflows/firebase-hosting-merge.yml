@@ -1,0 +1,59 @@
+# autopub_f — main 에 머지되면 Firebase Hosting 라이브 채널로 배포한다.
+# 절차 원본: ~/dev/skill/autopub_f/SKILL.md. Cloudflare(wrangler)로는 배포하지 않는다.
+name: Deploy to Firebase Hosting (autopub_f)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-live-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 의존성이 없어 install 단계가 없다. --check 는 글자 수·출처 수 미달이면 실패한다.
+      - run: node scripts/build.mjs --check
+
+      # PR 은 빌드 검증까지만. 배포는 main 머지 때만 한다.
+      - name: 배포 자격 확인
+        id: sa
+        if: github.event_name != 'pull_request'
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TIPSPEDIA_KR }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "::notice::FIREBASE_SERVICE_ACCOUNT_TIPSPEDIA_KR 시크릿이 없어 배포를 건너뜁니다. github-sa.cjs 로 등록하세요."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Firebase Hosting 배포
+        if: steps.sa.outputs.ready == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TIPSPEDIA_KR }}
+          channelId: live
+          projectId: tipspedia-kr
+
+      - name: 라이브 확인
+        if: steps.sa.outputs.ready == 'true'
+        run: |
+          curl -s -o /dev/null -w "web.app %{http_code}\n" https://tipspedia-kr.web.app/
+          curl -s -o /dev/null -w "tipspedia.kr %{http_code}\n" https://tipspedia.kr/ || true

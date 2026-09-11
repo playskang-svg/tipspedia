@@ -1,0 +1,10 @@
+dist/
+node_modules/
+.firebase/
+firebase-debug.log*
+.env*
+.dev.vars*
+.wrangler/
+.claude/
+.agents/
+.DS_Store
