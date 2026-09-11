@@ -63,6 +63,8 @@ export function layout({ path, title, description, body, current, type = "websit
 <link rel="canonical" href="${canonical}">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <meta name="google-adsense-account" content="${site.adsenseClient}">
+<meta name="naver-site-verification" content="${site.naverSiteVerification}">
+<meta name="google-site-verification" content="${site.googleSiteVerification}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${esc(pageTitle)}">
