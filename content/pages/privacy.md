@@ -28,7 +28,7 @@ date: 2026-09-11
 사이트는 이용자를 식별하는 자체 쿠키를 쓰지 않습니다. 사이트는 Google 애드센스를 통해 광고를 게재하며, 광고와 관련해 다음이 적용됩니다.
 
 - Google을 포함한 제3자 광고 사업자는 쿠키를 사용해 이용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 게재합니다.
-- Google은 광고 쿠키(DART 쿠키 포함)를 사용해 이용자의 방문 기록에 맞춘 광고를 보여 줄 수 있습니다. Google이 파트너 사이트에서 얻은 정보를 쓰는 방식은 [Google 개인정보처리방침 · 파트너 사이트 정보 사용](https://policies.google.com/technologies/partner-sites)에서 확인할 수 있습니다.
+- Google을 포함한 제3자 광고 사업자는 광고 쿠키, 기기 식별자 등 기술을 사용해 이용자의 관심사에 맞춘 광고를 보여 줄 수 있습니다. Google이 파트너 사이트에서 얻은 정보를 쓰는 방식은 [Google 개인정보처리방침 · 파트너 사이트 정보 사용](https://policies.google.com/technologies/partner-sites)에서 확인할 수 있습니다.
 - 이용자는 [Google 광고 설정](https://adssettings.google.com)에서 맞춤 광고를 끌 수 있고, [www.aboutads.info](https://www.aboutads.info/choices)에서 제3자 사업자의 맞춤 광고 쿠키를 거부할 수 있습니다.
 - 브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있습니다. 거부해도 사이트의 글은 모두 볼 수 있습니다.
 - 광고는 본문과 구분되는 자리에 두며, 광고주는 글의 주제와 내용에 관여하지 않습니다.
