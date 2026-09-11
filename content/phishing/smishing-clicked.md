@@ -12,10 +12,10 @@ keyword: 스미싱
 pattern: 택배·부고·청첩장·범칙금 안내를 사칭한 문자 속 링크로 악성 앱을 깔게 해 개인·금융정보를 빼간다
 response: 앱을 깔았다면 비행기 모드로 바꾸고, 다른 기기로 개인정보 노출 등록과 계좌 지급정지부터 한다
 report: 스미싱 상담 118(KISA, 무료) · 피해 신고 112 · 경찰청 통합대응단 1394 · 카카오톡 '보호나라' 채널
-image: https://images.unsplash.com/photo-1526045612212-70caf35c14df
-imageAlt: 두 손으로 스마트폰 메시지 화면을 보는 모습
-imageCredit: freestocks
-imageCreditUrl: https://unsplash.com/@freestocks?utm_source=tipspedia&utm_medium=referral
+image: https://images.unsplash.com/photo-1778466401664-145d10ea6e49
+imageAlt: 서울 횡단보도에서 스마트폰 문자를 확인하는 여성
+imageCredit: noo jang
+imageCreditUrl: https://unsplash.com/@hywoo06?utm_source=tipspedia&utm_medium=referral
 ---
 
 스미싱 문자의 링크를 눌렀다면 먼저 앱을 설치했는지, 이름·생년월일·인증번호 같은 정보를 입력했는지 확인하세요. 한국인터넷진흥원(KISA)은 링크를 누른 것만으로는 악성 앱에 감염되지 않는다고 안내합니다. 다만 앱을 깔았다면 휴대폰을 비행기 모드로 바꾸고, 다른 기기로 금융 차단부터 한 뒤 악성 앱을 지워야 합니다.

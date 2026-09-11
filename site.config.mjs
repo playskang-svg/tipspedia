@@ -5,8 +5,9 @@ export const site = {
   latin: ["TIPS", "PEDIA"],
   url: "https://tipspedia.kr",
   lang: "ko",
+  subtitle: "꿀팁 인사이트",
   tagline: "LIFE · ISSUE · HIDDEN TIPS",
-  title: "팁스피디아 — 생활꿀팁·생활정보 뉴스룸",
+  title: "팁스피디아 · 꿀팁 인사이트 — 생활꿀팁·생활정보 뉴스룸",
   description: "몰라서 놓치는 생활의 돈과 권리를 확인해서 알려드립니다. 숨은돈찾기, 환불·보상 기준, 보이스피싱 대응, 증명서발급, 생활정보를 공식 출처로 정리합니다.",
   statement: "몰라서 놓치는 생활의 돈과 권리,\n확인한 것만 기록합니다.",
   email: "contact@tipspedia.kr",
@@ -17,10 +18,13 @@ export const site = {
 };
 
 // 데스크 순서가 곧 메뉴 순서다. layout은 목록 화면의 형태.
+// color는 오방색(황·청·적·흑, 백 대신 녹)에서 하나씩, seal은 낙관에 새길 한 글자.
 export const desks = [
   {
     key: "money",
     label: "숨은돈찾기",
+    color: "#b5862a",
+    seal: "돈",
     code: "MONEY",
     no: "01",
     layout: "insight",
@@ -32,6 +36,8 @@ export const desks = [
   {
     key: "refund",
     label: "환불·보상",
+    color: "#2a5a8c",
+    seal: "환",
     code: "REFUND",
     no: "02",
     layout: "research",
@@ -43,6 +49,8 @@ export const desks = [
   {
     key: "phishing",
     label: "보이스피싱",
+    color: "#b83227",
+    seal: "경",
     code: "ALERT",
     no: "03",
     layout: "mosaic",
@@ -54,6 +62,8 @@ export const desks = [
   {
     key: "documents",
     label: "증명서발급",
+    color: "#2b2b2b",
+    seal: "증",
     code: "DOCS",
     no: "04",
     layout: "people",
@@ -65,6 +75,8 @@ export const desks = [
   {
     key: "news",
     label: "생활정보",
+    color: "#3f7a5c",
+    seal: "생",
     code: "NEWS",
     no: "05",
     layout: "news",

@@ -165,7 +165,8 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${pages.map((p) => `<url><loc>${p.loc}</loc><lastmod>${p.lastmod}</lastmod></url>`).join("\n")}
 </urlset>
 `);
-write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /search\n\nSitemap: ${site.url}/sitemap.xml\n`);
+// 애드센스 크롤러는 * 규칙을 따르지 않으므로 따로 열어 둔다
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /search\n\nUser-agent: Mediapartners-Google\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
 function breadcrumb(items) {
   return {

@@ -1,7 +1,7 @@
 # 팁스피디아 (tipspedia.kr)
 
 몰라서 놓치는 생활의 돈과 권리를 공식 출처로 확인해 알려주는 생활정보 뉴스룸.
-디자인은 AXIS BRIEF형 뉴스룸(흰 바탕·1px 먹선 격자·굵은 한글 제목)을 따른다.
+부제는 **꿀팁 인사이트**. 디자인은 AXIS BRIEF형 뉴스룸 격자(1px 먹선·굵은 제목·작은 대문자 라벨)에 한국적 정서를 입혔다 — 한지 바탕과 결, 명조(Noto Serif KR) 제목, 인주 낙관, 데스크마다 오방색 한 가지(`site.config.mjs`의 `color`·`seal`), 상단 오방색 띠, 사진 없는 글의 띠살문 자리표시, 절기 표기(`src/lib/korean-date.mjs`).
 
 `AGENTS.md`는 이 파일의 링크다. 글을 쓰기 전에 **`CONTENT_GUIDE.md`를 먼저 읽는다.**
 
@@ -38,7 +38,8 @@ node scripts/serve.mjs          # http://localhost:5055 미리보기 (cleanUrls 
 
 - **메뉴 라벨은 검색량으로 고른 중형 키워드**다(2026-09-11 실측: 숨은돈찾기 1,700 · 환불 4,670 · 보이스피싱 12,570 · 증명서발급 510 · 생활정보 490). 바꾸려면 `goldkey`의 `searchad.mjs volume`으로 다시 잰다. 라벨을 바꾸면 상단 메뉴·푸터·데스크 제목을 함께 바꾼다(한 곳에서 관리: `site.config.mjs`).
 - **다른 사이트 영역을 깊게 쓰지 않는다** — 이사·수리(이사팁스), 청소·정리·요금 절약(살림연구소), 퇴직·근로장려금(adbles), 가전, 반려동물, 여행, VPN, 영양제.
-- **첫 10편 뒤에는 멈추고 색인을 확인한다**(`newsiteplan/plan/00_공통규칙.md` 4절). 페이지 상한 150(`site.pageCap`).
+- **첫 10편 뒤에는 멈추고 색인을 확인한다**(`newsiteplan/plan/00_공통규칙.md` 4절). 2026-09-11 사용자 지시로 애드센스 심사용 10편을 더해 **20편에서 멈췄다** — 9/18 색인 확인 전에는 더 쓰지 않는다. 페이지 상한 150(`site.pageCap`).
+- **새 글 주제는 `goldkey`로 고른다.** `cd ~/dev/Agent/goldkey && node scripts/goldkey.mjs expand --site tipspedia` → `score --site tipspedia --min-volume 200 --max-volume 12000`. 경계는 `topics.json`의 `sites.tipspedia`. `1위가능`(질의어를 정면으로 겨냥한 상위 글이 없는 자리)이면서 기존 글의 `keyword:`와 겹치지 않는 것만 쓴다. 결과: `data/tipspedia/golden-*.json`.
 - 사실은 공식 출처로 확인한 것만, 확인일과 출처를 남긴다. 지어낸 경험·인물·숫자 금지.
-- 사진은 Unsplash 링크를 쓰고 작가를 표기한다(`imageCredit`, `imageCreditUrl`). 검색 순위를 믿지 말고 눈으로 확인한 뒤 넣는다. 맞는 사진이 없으면 비워 둔다 — 데스크 코드가 들어간 활자 블록이 대신 나온다.
-- 애드센스는 아직 신청 전이다. 메타태그와 `public/ads.txt`에는 실제 게시자 ID만 넣는다. 광고 스크립트는 승인 뒤에 넣는다.
+- 사진은 Unsplash 링크를 쓰고 작가를 표기한다(`imageCredit`, `imageCreditUrl`). 검색 순위를 믿지 말고 눈으로 확인한 뒤 넣는다. **사람이 나오면 한국인만**(2026-09-11 지시) — 손만 나와도 같다. 외국어 문서·외국 간판이 보이는 사진도 쓰지 않는다. 맞는 사진이 없으면 비워 둔다 — 띠살문 무늬 위에 데스크 낙관과 이름을 찍은 자리표시가 대신 나온다.
+- 애드센스는 **심사 신청 준비까지 끝났다**(2026-09-11): 메타태그·`public/ads.txt`(실제 게시자 ID)·정책 페이지(개인정보처리방침에 쿠키·DART·옵트아웃)·robots의 Mediapartners-Google 허용·20편. 광고 스크립트는 승인 뒤에 넣는다. 신청 전 남은 것: `contact@tipspedia.kr` 수신(Cloudflare Email Routing — 현재 토큰에 권한 없음), 서치콘솔 등록.
