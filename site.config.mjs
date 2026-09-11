@@ -13,6 +13,8 @@ export const site = {
   email: "contact@tipspedia.kr",
   author: "팁스피디아 편집팀",
   adsenseClient: "ca-pub-4030620718116834",
+  naverSiteVerification: "961a138ff47bf19b6ee011a3c889f425d2413f2e",
+  googleSiteVerification: "f1ZxwinzBOAylN4fbh8E2TknQc53j7F3DdIA1N0ojYg",
   pageCap: 150, // 공통규칙 3 — 넘기지 않는다. 늘리고 싶으면 기존 글을 깊게 만든다
   pageSize: 12,
 };
