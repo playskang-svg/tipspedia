@@ -67,6 +67,7 @@ keyword: 카드포인트조회
 | `news` | `type:` 제도·명절·안전 등 한 단어 · `source:` 근거 기관명 |
 
 이미지 항목(`image`, `imageAlt`, `imageCredit`, `imageCreditUrl`)은 편집 단계에서 붙인다. 글쓴이는 비워 둔다.
+홈 첫 기사로 올릴 글에는 편집 단계에서 `lead: true`를 붙인다(한 편만).
 
 ## 본문에서 쓸 수 있는 것
 
