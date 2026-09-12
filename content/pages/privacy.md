@@ -43,7 +43,7 @@ date: 2026-09-11
 
 ## 6. 이용자의 권리
 
-이용자는 언제든지 자신이 보낸 개인정보의 열람, 정정, 삭제, 처리 정지를 요구할 수 있습니다. [contact@tipspedia.kr](mailto:contact@tipspedia.kr)로 요청하시면 지체 없이 처리합니다.
+이용자는 언제든지 자신이 보낸 개인정보의 열람, 정정, 삭제, 처리 정지를 요구할 수 있습니다. [cosmos0302@kakao.com](mailto:cosmos0302@kakao.com)로 요청하시면 지체 없이 처리합니다.
 
 ## 7. 안전성 확보 조치
 
@@ -52,7 +52,7 @@ date: 2026-09-11
 ## 8. 개인정보 보호책임자
 
 - 담당: 팁스피디아 편집팀
-- 연락처: [contact@tipspedia.kr](mailto:contact@tipspedia.kr)
+- 연락처: [cosmos0302@kakao.com](mailto:cosmos0302@kakao.com)
 
 개인정보 침해에 대한 신고나 상담은 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr), 개인정보분쟁조정위원회(1833-6972, www.kopico.go.kr)에도 할 수 있습니다.
 

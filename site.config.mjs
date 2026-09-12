@@ -10,7 +10,7 @@ export const site = {
   title: "팁스피디아 · 꿀팁 인사이트 — 생활꿀팁·생활정보 뉴스룸",
   description: "몰라서 놓치는 생활의 돈과 권리를 확인해서 알려드립니다. 숨은돈찾기, 환불·보상 기준, 보이스피싱 대응, 증명서발급, 생활정보를 공식 출처로 정리합니다.",
   statement: "몰라서 놓치는 생활의 돈과 권리,\n확인한 것만 기록합니다.",
-  email: "contact@tipspedia.kr",
+  email: "cosmos0302@kakao.com",
   author: "팁스피디아 편집팀",
   adsenseClient: "ca-pub-4030620718116834",
   naverSiteVerification: "961a138ff47bf19b6ee011a3c889f425d2413f2e",
