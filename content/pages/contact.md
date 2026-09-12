@@ -8,7 +8,7 @@ date: 2026-09-11
 
 팁스피디아에 전할 내용이 있으면 아래 메일로 보내 주세요.
 
-**이메일: [contact@tipspedia.kr](mailto:contact@tipspedia.kr)**
+**이메일: [cosmos0302@kakao.com](mailto:cosmos0302@kakao.com)**
 
 ## 이런 내용을 받습니다
 
