@@ -30,7 +30,8 @@ agents: []
 4. 검증이 성공하면 요청된 파일만 stage하고, 설명적인 커밋을 만듭니다.
 5. `main`에 push합니다. 다른 브랜치라면 먼저 사용자에게 main 배포 여부를 확인합니다.
 6. `firebase-hosting-merge.yml` 실행을 조회하고, 다음 단계가 성공했는지 확인합니다.
-   - `node scripts/build.mjs --check`
+   - `npm ci`
+   - `npm run check`
    - `Firebase Hosting 배포`
    - `라이브 확인`
 7. `https://tipspedia.kr/`와 필요한 변경 페이지가 HTTP 200인지 확인합니다.

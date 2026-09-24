@@ -1,0 +1,23 @@
+---
+import { getEntry, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const doc = await getEntry("pages", "editorial");
+if (!doc) throw new Error("content/pages/editorial.md 없음");
+
+const { Content } = await render(doc);
+---
+
+<Layout title={`${doc.data.title} | ${config.site.title}`} description={doc.data.description}>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={doc.data.title} class="app-prose">
+    <Content />
+  </Main>
+  <Footer />
+</Layout>

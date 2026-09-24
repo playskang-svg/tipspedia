@@ -25,9 +25,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      # 의존성이 없어 install 단계가 없다. --check 는 글자 수·출처 수 미달이면 실패한다.
-      - run: node scripts/build.mjs --check
+      - run: npm ci
+
+      # 글자 수·출처 수 게이트 → 타입 체크 → Astro 빌드(dist/) → Pagefind 색인(postbuild)
+      - run: npm run check
 
       # PR 은 빌드 검증까지만. 배포는 main 머지 때만 한다.
       - name: 배포 자격 확인
