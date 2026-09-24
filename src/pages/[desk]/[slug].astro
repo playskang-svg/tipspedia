@@ -1,67 +1,223 @@
 ---
-import { render } from "astro:content";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import ArticlePage from "../../components/ArticlePage.astro";
-import { getSite, deskOf, urlOf, sourceCount } from "../../lib/posts.mjs";
-import { breadcrumb } from "../../lib/site-helpers.mjs";
-import { site } from "../../../site.config.mjs";
+import { type CollectionEntry, render } from "astro:content";
+import { Image } from "astro:assets";
+import PostLayout from "@/layouts/PostLayout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Datetime from "@/components/Datetime.astro";
+import Tag from "@/components/Tag.astro";
+import ShareLinks from "@/components/post/ShareLinks.astro";
+import BackButton from "@/components/post/BackButton.astro";
+import BackToTopButton from "@/components/post/BackToTopButton.astro";
+import AdjacentPostNav from "@/components/post/AdjacentPostNav.astro";
+import { slugifyStr } from "@/utils/slugify";
+import { toTransitionName } from "@/utils/toTransitionName";
+import { getSite } from "@/utils/getSite";
+import config, { desks } from "@/config";
 
 export async function getStaticPaths() {
   const { byDesk } = await getSite();
-  const paths = [];
+  const paths: {
+    params: { desk: string; slug: string };
+    props: {
+      post: CollectionEntry<"posts">;
+      prevPost: CollectionEntry<"posts"> | null;
+      nextPost: CollectionEntry<"posts"> | null;
+    };
+  }[] = [];
+
   for (const list of Object.values(byDesk)) {
     list.forEach((post, i) => {
       paths.push({
         params: { desk: post.data.desk, slug: post.data.slug },
-        props: { post, prev: list[i + 1], next: list[i - 1], related: list.filter((x) => x !== post) },
+        props: { post, prevPost: list[i + 1] ?? null, nextPost: list[i - 1] ?? null },
       });
     });
   }
   return paths;
 }
 
-const { post, prev, next, related } = Astro.props;
-const { noMap } = await getSite();
-const { Content, headings } = await render(post);
+const { post, prevPost, nextPost } = Astro.props;
 const d = post.data;
-const desk = deskOf(d.desk);
-const url = urlOf(post);
-const sources = sourceCount(post.body);
-const isoDate = (dt) => dt.toISOString().slice(0, 10);
-const ogImage = d.image ? `${d.image}?auto=format&fit=crop&w=1200&h=630&q=75` : "";
+const desk = desks.find(x => x.key === d.desk)!;
 
-const jsonld = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: d.title,
-    description: d.summary,
-    datePublished: isoDate(d.date),
-    dateModified: isoDate(d.updated || d.checked || d.date),
-    inLanguage: "ko-KR",
-    mainEntityOfPage: site.url + url,
-    articleSection: desk.label,
-    keywords: d.tags.join(", "),
-    author: { "@type": "Organization", name: d.author || site.author, url: `${site.url}/about` },
-    publisher: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-      logo: { "@type": "ImageObject", url: `${site.url}/favicon.svg` },
-    },
-    ...(d.image ? { image: ogImage } : {}),
-  },
-  breadcrumb([[desk.label, `/${desk.key}`], [d.title, url]]),
-];
+const { Content } = await render(post);
+
+const ogImage = d.image ? `${d.image}?auto=format&fit=crop&w=1200&h=630&q=75` : undefined;
+const modDatetime = d.updated ?? d.checked ?? null;
+
+const infoStrip =
+  d.desk === "phishing"
+    ? [
+        ["수법", d.pattern],
+        ["바로 할 일", d.response],
+        ["신고", d.report],
+      ]
+    : d.desk === "documents"
+      ? [
+          ["발급처", d.where],
+          ["수수료", d.cost],
+          ["준비물", d.need],
+        ]
+      : [];
+const showInfoStrip = infoStrip.some(([, v]) => v);
 ---
-<BaseLayout
-  title={d.title}
+
+<PostLayout
+  title={`${d.title} | ${config.site.title}`}
   description={d.summary}
-  path={url}
-  current={d.desk}
-  type="article"
   ogImage={ogImage}
-  jsonld={jsonld}
+  pubDatetime={d.date}
+  {modDatetime}
 >
-<ArticlePage post={post} Content={Content} headings={headings} desk={desk} no={noMap.get(post.id)} sources={sources} prev={prev} next={next} related={related} />
-</BaseLayout>
+  <Header />
+
+  <BackButton />
+
+  <main
+    id="main-content"
+    class:list={["app-layout", { "mt-8": !config.features.showBackButton }]}
+    data-pagefind-body
+  >
+    <p class="text-muted-foreground text-sm">
+      <a href={`/desks/${desk.key}`} class="hover:text-accent">{desk.label}</a>
+      <span aria-hidden="true"> · </span>
+      <span>{d.category}</span>
+    </p>
+
+    <h1
+      style={{ viewTransitionName: toTransitionName(post.id) }}
+      class="text-accent inline-block text-2xl font-bold sm:text-3xl"
+    >
+      {d.title}
+    </h1>
+
+    <p class="mt-2 text-lg text-muted-foreground">{d.summary}</p>
+
+    <div class="my-2 flex items-center gap-2">
+      <Datetime pubDatetime={d.date} {modDatetime} size="lg" />
+    </div>
+
+    {
+      d.image && (
+        <figure class="my-6">
+          <Image
+            src={d.image}
+            inferSize
+            alt={d.imageAlt ?? ""}
+            widths={[608, 1216, 2432]}
+            sizes="(max-width: 760px) 100vw, 768px"
+            format="webp"
+            quality={72}
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            class="border-border w-full border"
+          />
+          {d.imageCredit && (
+            <figcaption class="text-muted-foreground mt-1 text-end text-xs">
+              사진 ·{" "}
+              {d.imageCreditUrl ? (
+                <a href={d.imageCreditUrl} rel="noopener" target="_blank" class="hover:text-accent underline">
+                  {d.imageCredit}
+                </a>
+              ) : (
+                d.imageCredit
+              )}{" "}
+              · Unsplash
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
+
+    {
+      showInfoStrip && (
+        <dl class="border-border my-6 grid grid-cols-1 gap-4 border-y py-4 sm:grid-cols-3">
+          {infoStrip.map(
+            ([k, v]) =>
+              v && (
+                <div>
+                  <dt class="text-muted-foreground text-xs font-semibold tracking-wide uppercase">{k}</dt>
+                  <dd class="mt-1 font-medium">{v}</dd>
+                </div>
+              )
+          )}
+        </dl>
+      )
+    }
+
+    <article
+      id="article"
+      class:list={["mt-8 w-full", "app-prose max-w-app"]}
+    >
+      <Content />
+    </article>
+
+    <hr class="my-8 border-dashed" />
+
+    <BackToTopButton />
+
+    <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8">
+      {d.tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}
+    </ul>
+
+    <ShareLinks />
+
+    <hr class="my-8 border-dashed" />
+
+    <AdjacentPostNav {prevPost} {nextPost} />
+
+    <p class="text-muted-foreground mt-8 text-sm">
+      이 글의 금액·기한·절차는 {(d.checked ?? d.date).toISOString().slice(0, 10)}에 문서 안 출처로 확인했습니다. 제도는 바뀔 수 있으니 신청 전 해당 기관에서 한 번 더 확인하세요. 틀린 내용을 발견하셨다면{" "}
+      <a href={`mailto:${config.socials.find(s => s.name === "mail")?.url.replace("mailto:", "")}?subject=${encodeURIComponent(`[정정] ${d.title}`)}`} class="hover:text-accent underline">
+        정정 요청
+      </a>
+      을 보내 주세요.
+    </p>
+  </main>
+  <Footer />
+</PostLayout>
+
+<script>
+  function createProgressBar() {
+    const progressContainer = document.createElement("div");
+    progressContainer.className = "progress-container fixed top-0 z-10 h-1 w-full bg-background";
+    const progressBar = document.createElement("div");
+    progressBar.className = "progress-bar h-1 w-0 bg-accent";
+    progressBar.id = "myBar";
+    progressContainer.appendChild(progressBar);
+    document.body.appendChild(progressContainer);
+  }
+  createProgressBar();
+
+  function updateScrollProgress() {
+    document.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const myBar = document.getElementById("myBar");
+      if (myBar) myBar.style.width = scrolled + "%";
+    });
+  }
+  updateScrollProgress();
+
+  function addHeadingLinks() {
+    const headings = Array.from(document.querySelectorAll("#article h2, #article h3"));
+    for (const heading of headings) {
+      heading.classList.add("group");
+      const headingText = heading.textContent?.trim() ?? "";
+      const link = document.createElement("a");
+      link.className = "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
+      link.href = "#" + heading.id;
+      link.setAttribute("aria-label", `${headingText} 섹션 링크`);
+      const span = document.createElement("span");
+      span.ariaHidden = "true";
+      span.innerText = "#";
+      link.appendChild(span);
+      heading.appendChild(link);
+    }
+  }
+  // 필수 기능이 아니라 첫 렌더를 막지 않도록 유휴 시간에 붙인다(긴 글일수록 헤딩이 많아 메인스레드 부담이 커진다).
+  (window.requestIdleCallback || ((cb) => setTimeout(cb, 200)))(addHeadingLinks);
+</script>

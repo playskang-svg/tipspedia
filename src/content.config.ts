@@ -29,10 +29,10 @@ const posts = defineCollection({
     author: z.string().optional(),
     draft: z.coerce.boolean().default(false),
     lead: z.coerce.boolean().default(false),
-    image: z.string().url().optional(),
+    image: z.url().optional(),
     imageAlt: z.string().optional(),
     imageCredit: z.string().optional(),
-    imageCreditUrl: z.string().url().optional(),
+    imageCreditUrl: z.url().optional(),
     // phishing
     pattern: z.string().optional(),
     response: z.string().optional(),
@@ -52,14 +52,19 @@ const posts = defineCollection({
 
 const pages = defineCollection({
   loader: glob({ pattern: "*.md", base: "./content/pages" }),
-  schema: z.object({
-    title: z.string(),
-    heading: z.string().optional(),
-    label: z.string().optional(),
-    summary: z.string().optional(),
-    date: z.coerce.date().optional(),
-    updatedLabel: z.string().optional(),
-  }),
+  schema: z
+    .object({
+      title: z.string(),
+      heading: z.string().optional(),
+      label: z.string().optional(),
+      summary: z.string().optional(),
+      description: z.string().optional(),
+      date: z.coerce.date().optional(),
+      updatedLabel: z.string().optional(),
+      ogImage: z.string().optional(),
+      canonicalURL: z.string().optional(),
+    })
+    .transform((d) => ({ ...d, description: d.description ?? d.summary ?? d.title })),
 });
 
 export const collections = { posts, pages };

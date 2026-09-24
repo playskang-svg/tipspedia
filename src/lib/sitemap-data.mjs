@@ -32,7 +32,7 @@ export function buildLastmodMap(rootDir, deskKeys) {
       allDates.push(d.date);
     }
     deskDates.sort();
-    if (deskDates.length) map.set(`/${desk}`, deskDates[deskDates.length - 1]);
+    if (deskDates.length) map.set(`/desks/${desk}`, deskDates[deskDates.length - 1]);
   }
   allDates.sort();
   if (allDates.length) map.set("/", allDates[allDates.length - 1]);

@@ -1,11 +1,23 @@
 ---
-import { getEntry } from "astro:content";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PagesDoc from "../components/PagesDoc.astro";
+import { getEntry, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
 
-const entry = await getEntry("pages", "privacy");
-if (!entry) throw new Error("content/pages/privacy.md 없음");
+const doc = await getEntry("pages", "privacy");
+if (!doc) throw new Error("content/pages/privacy.md 없음");
+
+const { Content } = await render(doc);
 ---
-<BaseLayout title={entry.data.title} description={entry.data.summary || entry.data.title} path="/privacy">
-<PagesDoc entry={entry} />
-</BaseLayout>
+
+<Layout title={`${doc.data.title} | ${config.site.title}`} description={doc.data.description}>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={doc.data.title} class="app-prose">
+    <Content />
+  </Main>
+  <Footer />
+</Layout>

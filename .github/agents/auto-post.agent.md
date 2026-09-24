@@ -14,7 +14,7 @@ agents: []
 ## 반드시 지킬 기준
 
 - 글을 쓰기 전에 `CONTENT_GUIDE.md`와 `CLAUDE.md`를 읽습니다.
-- 다섯 데스크(`money`, `refund`, `phishing`, `documents`, `news`) 중 하나에만 배치합니다.
+- 일곱 데스크(`money`, `refund`, `phishing`, `documents`, `news`, `stock`, `sites`) 중 하나에만 배치합니다. `stock`은 종목 추천·목표가를 다루지 않습니다. `sites`는 사이트 디렉터리용이라 새 키워드 글을 쓰지 않습니다.
 - 금액·기한·절차·연락처·주소는 정부·공공기관·법령·고시 등 공식 출처를 직접 확인한 내용만 씁니다.
 - 확인하지 못한 사실, 사례, 인물, 숫자를 만들지 않습니다.
 - 본문 공백 제외 2,000자 이상, 공식 출처 2곳 이상을 충족합니다.
@@ -34,7 +34,8 @@ agents: []
 6. `npm run check`와 내부 링크 검사를 실행합니다. 실패하면 발행하지 않고 같은 글을 수정해 다시 검증합니다.
 7. 사용자가 자동 발행을 요청한 경우에만 새 글 파일만 stage하고 설명적인 커밋을 만든 뒤 `main`에 push합니다. 사용자가 초안만 요청했다면 커밋·push하지 않습니다.
 8. `.github/workflows/firebase-hosting-merge.yml` 실행을 확인하고 다음 단계가 모두 성공했는지 확인합니다.
-   - `node scripts/build.mjs --check`
+   - `npm ci`
+   - `npm run check` (글자 수·출처 게이트 + 타입 체크 + Astro 빌드 + Pagefind 색인)
    - `Firebase Hosting 배포`
    - `라이브 확인`
 9. `https://tipspedia.kr/<desk>/<slug>`가 HTTP 200인지 확인하고 커밋 ID, workflow 실행 ID, URL을 보고합니다.
