@@ -1,0 +1,41 @@
+---
+import DeskHead from "./DeskHead.astro";
+import Pager from "./Pager.astro";
+import FilterScript from "./FilterScript.astro";
+import Insight from "./desk-layouts/Insight.astro";
+import Research from "./desk-layouts/Research.astro";
+import Mosaic from "./desk-layouts/Mosaic.astro";
+import People from "./desk-layouts/People.astro";
+import News from "./desk-layouts/News.astro";
+
+interface Props {
+  desk: Record<string, any>;
+  pageItems: any[];
+  allItems: any[];
+  page: number;
+  pages: number;
+  noMap: Map<string, number>;
+}
+const { desk, pageItems, allItems, page, pages, noMap } = Astro.props;
+---
+<div class="sheet">
+<DeskHead desk={desk} items={allItems} total={allItems.length} />
+{allItems.length === 0 ? (
+  <section class="row"><p class="search-note">첫 글을 준비하고 있습니다.</p></section>
+) : desk.layout === "insight" ? (
+  <Insight desk={desk} items={pageItems} all={allItems} />
+) : desk.layout === "research" ? (
+  <Research items={pageItems} noMap={noMap} />
+) : desk.layout === "mosaic" ? (
+  <Mosaic desk={desk} items={pageItems} noMap={noMap} />
+) : desk.layout === "people" ? (
+  <People desk={desk} items={pageItems} noMap={noMap} />
+) : (
+  <News desk={desk} items={pageItems} />
+)}
+<div class="list-foot">
+  <span class="label">{desk.code} DESK · {allItems.length} FILES · 확인일 순 정리</span>
+  <Pager deskKey={desk.key} page={page} pages={pages} />
+</div>
+</div>
+<FilterScript />

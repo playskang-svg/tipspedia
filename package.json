@@ -2,14 +2,29 @@
   "name": "tipspedia",
   "private": true,
   "type": "module",
-  "description": "팁스피디아(tipspedia.kr) — 생활꿀팁·생활정보 뉴스룸. 의존성 없는 정적 빌드 → Firebase Hosting",
+  "description": "팁스피디아(tipspedia.kr) — 생활꿀팁·생활정보 뉴스룸. Astro 정적 빌드 → Firebase Hosting",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --check",
-    "serve": "node scripts/serve.mjs",
-    "deploy": "node scripts/build.mjs --check && firebase deploy --only hosting --project tipspedia-kr"
+    "dev": "astro dev",
+    "build": "astro build",
+    "postbuild": "pagefind --site dist --glob \"**/*.html\"",
+    "preview": "astro preview",
+    "check": "node scripts/check-content.mjs && astro check && npm run build",
+    "deploy": "npm run check && firebase deploy --only hosting --project tipspedia-kr"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.1",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.3.4",
+    "sharp": "^0.35.4",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "pagefind": "^1.5.2",
+    "typescript": "^5.9.3"
   }
 }

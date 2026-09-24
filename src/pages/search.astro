@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/pagefind-theme.css";
+---
+<BaseLayout title="검색" description="팁스피디아 다섯 데스크의 글을 한 번에 검색합니다." path="/search" noindex>
+<div class="sheet">
+<section class="row head">
+  <span class="label">INTEGRATED SEARCH</span>
+  <h1 class="display md">다섯 개의 데스크에서 필요한 팁을 찾습니다.</h1>
+</section>
+<p class="row search-note">제목·본문·분류·태그를 함께 살펴봅니다.</p>
+<div id="search" class="row pagefind"></div>
+</div>
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+<script src="/pagefind/pagefind-ui.js" defer></script>
+<script>
+  function mount() {
+    // @ts-expect-error — 빌드 후 postbuild가 만드는 정적 자산이라 타입이 없다.
+    if (typeof PagefindUI === "undefined") return;
+    // @ts-expect-error
+    const ui = new PagefindUI({
+      element: "#search",
+      showSubResults: true,
+      showImages: false,
+      excerptLength: 20,
+      translations: {
+        placeholder: "예: 환급금, 택배, 스미싱",
+        clear_search: "지우기",
+        load_more: "더 보기",
+        search_label: "검색어",
+        many_results: "{count}건 검색됨",
+        one_result: "1건 검색됨",
+        no_results: "검색 결과가 없습니다: {SEARCH_TERM}",
+        zero_terms: "검색어를 입력하세요",
+      },
+    });
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) ui.triggerSearch(q);
+  }
+  if (document.readyState !== "loading") mount();
+  else document.addEventListener("DOMContentLoaded", mount);
+</script>
+</BaseLayout>

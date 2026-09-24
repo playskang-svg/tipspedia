@@ -1,0 +1,20 @@
+---
+import { render } from "astro:content";
+
+interface Props { entry: any }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const isoDate = (dt?: Date) => (dt ? dt.toISOString().slice(0, 10) : "");
+---
+<div class="sheet">
+<section class="row head">
+  <span class="label">{d.label || "INFORMATION"}</span>
+  <h1 class="display md">{d.heading || d.title}</h1>
+  <p class="desc">{d.summary || ""}</p>
+</section>
+<section class="row doc">
+  <span class="label">{d.updatedLabel || `UPDATED ${isoDate(d.date)}`}</span>
+  <div class="prose"><Content /></div>
+</section>
+</div>

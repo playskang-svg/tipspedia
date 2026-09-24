@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DeskPageBody from "../../components/DeskPageBody.astro";
+import { getSite } from "../../lib/posts.mjs";
+import { breadcrumb } from "../../lib/site-helpers.mjs";
+import { desks, site } from "../../../site.config.mjs";
+
+export async function getStaticPaths() {
+  const { byDesk } = await getSite();
+  return desks.map((desk) => ({
+    params: { desk: desk.key },
+    props: { desk, list: byDesk[desk.key] },
+  }));
+}
+
+const { desk, list } = Astro.props;
+const { noMap } = await getSite();
+const total = Math.max(1, Math.ceil(list.length / site.pageSize));
+const pageItems = list.slice(0, site.pageSize);
+---
+<BaseLayout
+  title={desk.title}
+  description={desk.lede}
+  path={`/${desk.key}`}
+  current={desk.key}
+  jsonld={[breadcrumb([[desk.label, `/${desk.key}`]])]}
+>
+<DeskPageBody desk={desk} pageItems={pageItems} allItems={list} page={1} pages={total} noMap={noMap} />
+</BaseLayout>

@@ -1,0 +1,67 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticlePage from "../../components/ArticlePage.astro";
+import { getSite, deskOf, urlOf, sourceCount } from "../../lib/posts.mjs";
+import { breadcrumb } from "../../lib/site-helpers.mjs";
+import { site } from "../../../site.config.mjs";
+
+export async function getStaticPaths() {
+  const { byDesk } = await getSite();
+  const paths = [];
+  for (const list of Object.values(byDesk)) {
+    list.forEach((post, i) => {
+      paths.push({
+        params: { desk: post.data.desk, slug: post.data.slug },
+        props: { post, prev: list[i + 1], next: list[i - 1], related: list.filter((x) => x !== post) },
+      });
+    });
+  }
+  return paths;
+}
+
+const { post, prev, next, related } = Astro.props;
+const { noMap } = await getSite();
+const { Content, headings } = await render(post);
+const d = post.data;
+const desk = deskOf(d.desk);
+const url = urlOf(post);
+const sources = sourceCount(post.body);
+const isoDate = (dt) => dt.toISOString().slice(0, 10);
+const ogImage = d.image ? `${d.image}?auto=format&fit=crop&w=1200&h=630&q=75` : "";
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: d.title,
+    description: d.summary,
+    datePublished: isoDate(d.date),
+    dateModified: isoDate(d.updated || d.checked || d.date),
+    inLanguage: "ko-KR",
+    mainEntityOfPage: site.url + url,
+    articleSection: desk.label,
+    keywords: d.tags.join(", "),
+    author: { "@type": "Organization", name: d.author || site.author, url: `${site.url}/about` },
+    publisher: {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+      logo: { "@type": "ImageObject", url: `${site.url}/favicon.svg` },
+    },
+    ...(d.image ? { image: ogImage } : {}),
+  },
+  breadcrumb([[desk.label, `/${desk.key}`], [d.title, url]]),
+];
+---
+<BaseLayout
+  title={d.title}
+  description={d.summary}
+  path={url}
+  current={d.desk}
+  type="article"
+  ogImage={ogImage}
+  jsonld={jsonld}
+>
+<ArticlePage post={post} Content={Content} headings={headings} desk={desk} no={noMap.get(post.id)} sources={sources} prev={prev} next={next} related={related} />
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSite, urlOf, isoDate } from "../lib/posts.mjs";
+import { KO_MONTHS } from "../lib/korean-date.mjs";
+import { desks } from "../../site.config.mjs";
+
+const { all } = await getSite();
+const dateStr = (d) => isoDate(d.data.date);
+const years = [...new Set(all.map((d) => dateStr(d).slice(0, 4)))];
+const months = [...new Set(all.map((d) => dateStr(d).slice(0, 7)))];
+---
+<BaseLayout
+  title="아카이브 — 월별 발행 문서"
+  description="팁스피디아가 발행한 생활정보 문서를 달 단위로 모았습니다."
+  path="/archive"
+>
+<div class="sheet">
+<section class="row head">
+  <span class="label">{years[0] || ""} / DOCUMENT ARCHIVE</span>
+  <h1 class="display">발행한 생활 기록을 달 단위로 보관합니다.</h1>
+  <p class="desc">몰라서 놓치는 생활의 돈과 권리, 확인한 기록</p>
+</section>
+<div class="row tabs">{years.map((y, i) => <a href={`#y${y}`} aria-current={i === 0 ? "page" : undefined}>{y}</a>)}</div>
+{months.map((ym) => {
+  const items = all.filter((d) => dateStr(d).startsWith(ym));
+  const m = Number(ym.slice(5, 7)) - 1;
+  return (
+    <section id={`y${ym.slice(0, 4)}`}>
+      <div class="row month">
+        <span class="mm">{ym.slice(5, 7)}</span>
+        <span class="mt"><b>{KO_MONTHS[m]}</b><span>{ym.slice(0, 4)}년 {m + 1}월 발행 문서</span></span>
+        <span class="label ink cnt">{items.length} FILES</span>
+      </div>
+      <div class="row cols" style="--n:5">
+        {desks.map((dk) => (
+          <div class="desk-col">
+            <span class="label">{dk.no} / {dk.label}</span>
+            <ul class="picks">
+              {items.filter((x) => x.data.desk === dk.key).length
+                ? items.filter((x) => x.data.desk === dk.key).map((x) => <li><a href={urlOf(x)}><span class="meta">{dateStr(x)}</span><b>{x.data.title}</b></a></li>)
+                : <li><span class="meta">—</span></li>}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+})}
+</div>
+</BaseLayout>

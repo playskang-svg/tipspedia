@@ -1,0 +1,11 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PagesDoc from "../components/PagesDoc.astro";
+
+const entry = await getEntry("pages", "editorial");
+if (!entry) throw new Error("content/pages/editorial.md 없음");
+---
+<BaseLayout title={entry.data.title} description={entry.data.summary || entry.data.title} path="/editorial">
+<PagesDoc entry={entry} />
+</BaseLayout>

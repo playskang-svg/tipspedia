@@ -1,0 +1,11 @@
+---
+// 낙관 — 붉은 인주 도장. 데스크 낙관은 색(color)에 오방색이 들어온다.
+interface Props {
+  ch: string;
+  color?: string;
+  cls?: string;
+}
+const { ch, color = "", cls = "" } = Astro.props;
+const className = `seal${cls ? ` ${cls}` : ""}`;
+---
+<span class={className} style={color ? `--seal:${color}` : undefined} aria-hidden="true" set:html={ch} />

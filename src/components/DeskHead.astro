@@ -1,0 +1,23 @@
+---
+import Seal from "./Seal.astro";
+import { isoDate } from "../lib/posts.mjs";
+
+interface Props {
+  desk: Record<string, any>;
+  items: { data: { date: Date } }[];
+  total: number;
+}
+const { desk, items, total } = Astro.props;
+const latest = items[0] ? isoDate(items[0].data.date) : "";
+---
+<section class="row head" style={`--desk:${desk.color}`}>
+  <span class="label"><Seal ch={desk.seal} color={desk.color} /> {desk.no} / {desk.code} DESK</span>
+  <h1 class="display">{desk.heading}</h1>
+  <div>
+    <p class="desc">{desk.lede}</p>
+    <div class="stats">
+      <div><span class="label muted">문서</span><b>{total}</b></div>
+      <div><span class="label muted">최근 확인</span><b>{latest}</b></div>
+    </div>
+  </div>
+</section>

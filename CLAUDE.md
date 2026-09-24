@@ -5,26 +5,37 @@
 
 `AGENTS.md`는 이 파일의 링크다. 글을 쓰기 전에 **`CONTENT_GUIDE.md`를 먼저 읽는다.**
 
-## 구조
+## 구조 (Astro)
+
+2026-09-24 Astro로 전면 전환했다 — 사이트스피드·접근성·SEO 100점을 목표로 무료 테마 대신 Astro의 콘텐츠
+컬렉션·이미지 최적화·사이트맵/RSS 통합을 얹고, 한지·오방색·낙관·명조체 디자인은 그대로 재이식했다.
+`content/`의 파일 구조·frontmatter 문법(CONTENT_GUIDE.md)은 하나도 안 바뀌었다 — 글쓰기 워크플로는 그대로다.
 
 | 경로 | 내용 |
 |---|---|
-| `content/<데스크>/<slug>.md` | 글 한 편 = 파일 하나. 데스크: `money` `refund` `phishing` `documents` `news` |
+| `content/<데스크>/<slug>.md` | 글 한 편 = 파일 하나. 데스크: `money` `refund` `phishing` `documents` `news` `stock` `sites` |
 | `content/pages/*.md` | 편집 원칙·문의·개인정보처리방침·이용약관 |
-| `site.config.mjs` | 사이트 이름, 데스크 순서·라벨·설명 |
-| `src/templates.mjs` | 모든 화면 템플릿 (홈·데스크 목록 5종·글·소개·아카이브·검색·404) |
-| `src/lib/content.mjs` | frontmatter·마크다운 변환 (CONTENT_GUIDE의 문법만) |
-| `assets/site.css` | 디자인 전체 |
-| `scripts/build.mjs` | `content/` → `dist/` 정적 빌드. RSS·sitemap·검색 색인 포함 |
+| `site.config.mjs` | 사이트 이름, 데스크 순서·라벨·설명 (그대로) |
+| `src/content.config.ts` | 콘텐츠 컬렉션 스키마(zod) — `content/`를 파일 이동 없이 그대로 읽는다 |
+| `src/layouts/BaseLayout.astro` | 공통 틀 — head·메타·JSON-LD·마스트헤드·푸터 |
+| `src/components/` | 데스크 목록 5종(Insight·Research·Mosaic·People·News)·글 본문(`ArticlePage`)·공용 부품 |
+| `src/pages/` | 라우트 — 홈·데스크·글·소개·아카이브·검색·정책 문서·`rss.xml` |
+| `src/styles/site.css` | 디자인 전체(한지·오방색·낙관·명조체) — 그대로, Vite가 처리 |
+| `src/lib/` | 날짜(절기)·정렬·sitemap lastmod 등 헬퍼 |
+| `scripts/check-content.mjs` | 글자 수(공백 제외 2,000자)·출처(2곳) 게이트 — 빌드와 무관하게 단독 실행 가능 |
 
-의존성이 없다. `npm install` 없이 `node scripts/build.mjs`로 빌드된다. 새 라이브러리를 들이기 전에 먼저 확인한다.
+이미지는 `astro:assets`로 Unsplash 원본을 빌드 시 webp로 내려받아 최적화한다(`astro.config.mjs`의
+`image.domains`). 검색은 Pagefind(정적 색인, `postbuild`에서 자동 생성) — `/search`는 여전히 `noindex`에
+사이트맵 제외다. `npm install` 뒤 빌드해야 한다. 새 라이브러리를 들이기 전에 먼저 확인한다.
 
 ## 명령
 
 ```bash
-node scripts/build.mjs          # 빌드 → dist/
-node scripts/build.mjs --check  # 빌드 + 글자 수(공백 제외 2,000자)·출처(2곳) 미달이면 실패
-node scripts/serve.mjs          # http://localhost:5055 미리보기 (cleanUrls 흉내)
+npm install                     # 최초 1회 (또는 package.json 변경 후)
+npm run dev                     # http://localhost:4321 개발 서버
+npm run check                   # 글자 수·출처 게이트 + 타입 체크 + 빌드(dist/) — CI와 동일한 게이트
+npm run build                   # 빌드 → dist/ (Pagefind 검색 색인이 postbuild로 자동 생성)
+npm run preview                 # dist/를 그대로 미리보기 (Firebase에 올라갈 결과물과 동일)
 ```
 
 ## 배포 — autopub_f (Firebase Hosting)

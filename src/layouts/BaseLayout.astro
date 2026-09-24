@@ -1,0 +1,97 @@
+---
+import "../styles/site.css";
+import { site, desks, infoPages } from "../../site.config.mjs";
+import { abs, isoWeek, kstNow, ldJson } from "../lib/site-helpers.mjs";
+import { koDate, solarTerm } from "../lib/korean-date.mjs";
+import Seal from "../components/Seal.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  current?: string;
+  type?: "website" | "article";
+  ogImage?: string;
+  jsonld?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, path, current, type = "website", ogImage = "", jsonld = [], noindex = false } = Astro.props;
+
+const pageTitle = title === site.title ? title : `${title} | ${site.name}`;
+const canonical = abs(path);
+const week = isoWeek(kstNow);
+const today = `${koDate(kstNow)} · ${solarTerm(kstNow)}`;
+
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    alternateName: [site.latin.join(""), `${site.name} ${site.subtitle}`],
+    url: site.url,
+    inLanguage: "ko-KR",
+    potentialAction: { "@type": "SearchAction", target: `${site.url}/search?q={q}`, "query-input": "required name=q" },
+  },
+  ...jsonld,
+];
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{pageTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex
+  ? <meta name="robots" content="noindex, follow">
+  : <meta name="robots" content="index, follow, max-image-preview:large">}
+<meta name="google-adsense-account" content={site.adsenseClient}>
+<meta name="naver-site-verification" content={site.naverSiteVerification}>
+<meta name="google-site-verification" content={site.googleSiteVerification}>
+<meta property="og:type" content={type}>
+<meta property="og:site_name" content={site.name}>
+<meta property="og:title" content={pageTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content="ko_KR">
+{ogImage && <meta property="og:image" content={ogImage}>}
+<meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"}>
+<link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap">
+{ld.map((o) => <script type="application/ld+json" set:html={ldJson(o)} />)}
+</head>
+<body>
+<a class="sr-only" href="#main">본문 바로가기</a>
+<div class="saekdong" aria-hidden="true"></div>
+<div class="util"><div class="wrap"><span>TIPSPEDIA · 제{week}호</span><span class="mid">{site.tagline}</span><span>{today}</span></div></div>
+<header class="masthead"><div class="wrap">
+  <a class="brand" href="/" aria-label={`${site.name} ${site.subtitle} 홈`}>
+    <span class="logo"><b>{site.latin[0]}</b><i>{site.latin[1]}</i></span>
+    <Seal ch="꿀<br>팁" cls="logo-seal" />
+    <span class="subtitle">{site.subtitle}</span>
+  </a>
+  <nav class="nav" aria-label="데스크">
+    {desks.map((d) => <a href={`/${d.key}`} aria-current={current === d.key ? "page" : undefined}>{d.label}</a>)}
+  </nav>
+  <div class="tools"><a href="/search">SEARCH</a></div>
+</div></header>
+<main id="main" class="wrap" data-pagefind-body={noindex ? undefined : true} data-pagefind-ignore={noindex ? true : undefined}>
+<slot />
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="grid">
+    <div><span class="label ink">TIPSPEDIA · {site.subtitle}</span><p class="brand-line">{site.statement.split("\n").map((line, i) => <>{i > 0 && <br />}{line}</>)}</p></div>
+    <div><span class="label ink">DESKS</span><ul>{desks.map((d) => <li><a href={`/${d.key}`}>{d.label}</a></li>)}</ul></div>
+    <div><span class="label ink">INFORMATION</span><ul>{infoPages.map((p) => <li><a href={`/${p.slug}`}>{p.label}</a></li>)}</ul></div>
+    <div class="rss"><span class="label ink">SUBSCRIBE</span><p>새 글이 올라오면 RSS 리더에서 바로 받아 볼 수 있습니다.</p><a class="feed" href="/rss.xml">tipspedia.kr/rss.xml<span>RSS ↗</span></a></div>
+  </div>
+  <div class="bar"><span>© {kstNow.getFullYear()} {site.latin.join("")}</span><span class="ko">대한민국 서울 <Seal ch="팁" cls="sm" /></span><span><a href="/privacy">PRIVACY</a> · <a href="/terms">TERMS</a></span></div>
+</div></footer>
+</body>
+</html>

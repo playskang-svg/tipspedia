@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="문서를 찾을 수 없습니다" description="주소가 바뀌었거나 삭제된 문서입니다." path="/404" noindex>
+<div class="nf">
+  <div><span class="label">DOCUMENT CONTROL</span><span class="label ink">404</span></div>
+  <div>
+    <p class="label muted" style="margin:0 0 14px">문서 없음</p>
+    <h1 class="display md">찾는 문서가 없습니다.</h1>
+    <p class="desc" style="margin-top:22px;color:var(--muted)">주소가 바뀌었거나 삭제된 문서입니다.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;justify-content:center;gap:22px">
+    <form role="search" action="/search"><span class="label muted">검색어</span><div class="search-field"><input name="q" aria-label="검색어"><button>SEARCH ↗</button></div></form>
+    <a class="more" href="/">홈으로</a>
+  </div>
+</div>
+</BaseLayout>

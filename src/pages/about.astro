@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Seal from "../components/Seal.astro";
+import { getSite } from "../lib/posts.mjs";
+import { STANDARDS } from "../lib/standards.mjs";
+import { desks, site } from "../../site.config.mjs";
+
+const { byDesk } = await getSite();
+---
+<BaseLayout
+  title="팁스피디아 소개 — 편집 기준과 다섯 데스크"
+  description="팁스피디아가 생활의 돈과 권리를 확인하는 기준과 다섯 개의 데스크를 소개합니다."
+  path="/about"
+>
+<div class="sheet">
+<section class="row head">
+  <span class="label">ABOUT TIPSPEDIA</span>
+  <h1 class="display">생활의 다음 선택을 위해 확인한 것만 기록합니다.</h1>
+  <p class="desc">팁스피디아는 몰라서 놓치기 쉬운 생활의 돈과 권리 — 환급금, 환불과 배상 기준, 사기 대응, 서류 발급, 달라지는 제도 — 를 공식 출처로 확인해 정리하는 생활정보 뉴스룸입니다.</p>
+</section>
+<section class="row sec-title"><span class="label">EDITORIAL PRINCIPLES</span><h2>기록의 네 가지 기준</h2></section>
+<section class="row cols" style="--n:4">{STANDARDS.map((s, i) => <div><span class="label">0{i + 1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</section>
+<section class="row sec-title"><span class="label">FIVE DESKS</span><h2>서로 다른 다섯 개의 데스크</h2></section>
+<section class="row cols" style="--n:5">
+  {desks.map((d) => (
+    <a href={`/${d.key}`} style={`--desk:${d.color}`}>
+      <span class="label"><Seal ch={d.seal} color={d.color} /> {d.no}</span>
+      <h3 class="lg">{d.label}</h3><p>{d.lede}</p>
+      <p style="margin-top:14px"><span class="meta">{(byDesk[d.key] || []).length} FILES</span></p>
+    </a>
+  ))}
+</section>
+<section class="row sec-title"><span class="label">OPERATION</span><h2>누가, 어떻게 운영하나</h2></section>
+<section class="row cols" style="--n:4">
+  <div><span class="label">운영</span><h3>{site.author}</h3><p>{site.name}({site.url.replace("https://", "")})는 편집팀이 직접 운영하는 독립 생활정보 매체입니다. 특정 기관·기업과 제휴하지 않습니다.</p></div>
+  <div><span class="label">개설</span><h3>2026년 9월</h3><p>다섯 데스크의 글을 공식 출처로 확인해 발행하고, 제도가 바뀌면 고친 날짜를 남깁니다.</p></div>
+  <div><span class="label">작성 방식</span><h3>확인 후 발행</h3><p>자료 조사와 초안에 AI 도구를 쓰되, 금액·기한·절차는 공식 페이지를 열어 확인한 것만 싣습니다. 자세한 기준은 <a href="/editorial">편집 원칙</a>에 있습니다.</p></div>
+  <div><span class="label">연락</span><h3><a href={`mailto:${site.email}`}>{site.email}</a></h3><p>정정·제보·문의는 메일로 받습니다. 개별 법률·금융 상담은 하지 않고 공식 창구를 안내합니다.</p></div>
+</section>
+<section class="row contact"><span class="label">CONTACT</span><h2>제보와 정정 요청</h2><p>바뀐 제도, 틀린 내용, 다뤘으면 하는 주제를 알려 주세요. 확인 절차를 거쳐 반영합니다.</p><a class="more" href="/contact">문의하기</a></section>
+</div>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import PostImage from "../PostImage.astro";
+import { urlOf, isoDate } from "../../lib/posts.mjs";
+import { site } from "../../../site.config.mjs";
+
+interface Props {
+  desk: Record<string, any>;
+  items: any[]; // 이 페이지의 글
+  all: any[]; // 데스크 전체 글(사이드 필터 개수용)
+}
+const { desk, items, all } = Astro.props;
+const cats = [...new Set(all.map((d) => d.data.category).filter(Boolean))];
+---
+<section class="row split">
+  <aside>
+    <div class="side-block">
+      <span class="label">FILTER BY TOPIC</span>
+      <ul class="side-list" data-filter data-scope="[data-items]">
+        <li><button type="button" aria-pressed="true" data-cat=""><span>전체</span><span class="n">{all.length}</span></button></li>
+        {cats.map((c) => (
+          <li><button type="button" aria-pressed="false" data-cat={c}><span>{c}</span><span class="n">{all.filter((d) => d.data.category === c).length}</span></button></li>
+        ))}
+      </ul>
+    </div>
+    <form class="side-block" action="/search" role="search">
+      <span class="label">SEARCH ARCHIVE</span>
+      <div class="side-search"><input name="q" placeholder="키워드 입력" aria-label="검색어"><button aria-label="검색">↗</button></div>
+    </form>
+    <p class="side-note"><span class="label">EDITOR'S NOTE</span><br>{desk.note}</p>
+  </aside>
+  <div class="main">
+    <div class="list-head"><h2>All {desk.code.toLowerCase()} files</h2><span class="meta">최신순</span></div>
+    <div data-items>
+      {items.map((d) => (
+        <a class="ins-item" href={urlOf(d)} data-category={d.data.category}>
+          <PostImage post={d} width={448} />
+          <div>
+            <div class="cat"><span class="label">{d.data.category}</span><span class="meta">{isoDate(d.data.date)}</span></div>
+            <h3>{d.data.title}</h3><p>{d.data.summary}</p>
+            <span class="meta">BY {d.data.author || site.author} · 확인 {isoDate(d.data.checked || d.data.date)}</span>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

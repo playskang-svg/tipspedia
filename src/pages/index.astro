@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Seal from "../components/Seal.astro";
+import PostImage from "../components/PostImage.astro";
+import { getSite, urlOf, isoDate, deskOf } from "../lib/posts.mjs";
+import { STANDARDS } from "../lib/standards.mjs";
+import { KO_MONTHS, solarTerm } from "../lib/korean-date.mjs";
+import { kstNow } from "../lib/site-helpers.mjs";
+import { desks, site } from "../../site.config.mjs";
+
+const { all, byDesk } = await getSite();
+const lead = all.find((d) => d.data.lead) || all[0];
+const month = kstNow.getMonth();
+const thisMonthKey = isoDate(kstNow).slice(0, 7);
+const thisMonth = all.filter((d) => isoDate(d.data.date).startsWith(thisMonthKey));
+---
+<BaseLayout title={site.title} description={site.description} path="/">
+<div class="sheet">
+<section class="row head">
+  <span class="label">{site.subtitle} / NEWSROOM</span>
+  <h1 class="display">몰라서 놓친 돈과 권리를 확인해서 알려드립니다.</h1>
+  <div>
+    <p class="desc">{site.description}</p>
+    <div class="stats">
+      <div><span class="label muted">발행</span><b>{all.length}편</b></div>
+      <div><span class="label muted">데스크</span><b>{desks.length}</b></div>
+      <div><span class="label muted">원칙</span><b>출처 공개</b></div>
+    </div>
+  </div>
+</section>
+{lead && (
+  <section class="row lead">
+    <a href={urlOf(lead)} aria-hidden="true" tabindex="-1"><PostImage post={lead} width={760} eager /></a>
+    <div class="body">
+      <span class="label">LATEST · {deskOf(lead.data.desk).label}</span>
+      <h2><a href={urlOf(lead)}>{lead.data.title}</a></h2><p>{lead.data.summary}</p>
+      <div class="bottom"><span class="meta">확인 {isoDate(lead.data.checked || lead.data.date)}</span><a class="more" href={urlOf(lead)}>Read</a></div>
+    </div>
+  </section>
+)}
+<section class="row sec-title"><span class="label">FIVE DESKS</span><h2>다섯 개의 데스크</h2></section>
+<section class="row cols" style="--n:5">
+  {desks.map((d) => (
+    <div class="desk-col" style={`--desk:${d.color}`}>
+      <span class="label"><Seal ch={d.seal} color={d.color} /> {d.no}</span>
+      <h3 class="lg"><a href={`/${d.key}`}>{d.label}</a></h3><p>{d.lede}</p>
+      <ul class="picks">
+        {(byDesk[d.key] || []).slice(0, 2).map((x) => <li><a href={urlOf(x)}><span class="meta">{isoDate(x.data.date)}</span><b>{x.data.title}</b></a></li>)}
+      </ul>
+      <p style="margin-top:14px"><a class="more" href={`/${d.key}`}>All {d.code}</a></p>
+    </div>
+  ))}
+</section>
+<a class="row month" href="/archive">
+  <span class="mm">{String(month + 1).padStart(2, "0")}</span>
+  <span class="mt"><b>{KO_MONTHS[month]} <small>{solarTerm(kstNow)} 무렵</small></b><span>이번 달 새로 확인한 생활 기록</span></span>
+  <span class="label ink cnt">{thisMonth.length} FILES</span>
+</a>
+<section class="row sec-title"><span class="label">EDITORIAL STANDARDS</span><h2>네 가지 기준</h2></section>
+<section class="row cols" style="--n:4">
+  {STANDARDS.map((s, i) => <div><span class="label">0{i + 1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}
+</section>
+</div>
+</BaseLayout>

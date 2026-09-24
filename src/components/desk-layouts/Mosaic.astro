@@ -1,0 +1,28 @@
+---
+import PostImage from "../PostImage.astro";
+import CatTabs from "../CatTabs.astro";
+import { urlOf, isoDate } from "../../lib/posts.mjs";
+
+interface Props {
+  desk: Record<string, any>;
+  items: any[];
+  noMap: Map<string, number>;
+}
+const { items, noMap } = Astro.props;
+---
+<CatTabs items={items} allLabel="ALL ALERTS" />
+<section class="row mosaic" data-items>
+  {items.map((d) => (
+    <a class="mc" href={urlOf(d)} data-category={d.data.category}>
+      <div class="mc-media">
+        <PostImage post={d} width={900} />
+        <span class="label code">ALERT {noMap.get(d.id)} / {d.data.category}</span>
+      </div>
+      <div class="mc-body">
+        <div class="top"><span class="meta">{isoDate(d.data.date)}</span><span class="meta">신고 {(d.data.report || "").split(/[,·(]/)[0]}</span></div>
+        <h3>{d.data.title}</h3><p>{d.data.summary}</p>
+        <div class="bottom"><span class="meta">확인 {isoDate(d.data.checked || d.data.date)}</span><span class="more">Read alert</span></div>
+      </div>
+    </a>
+  ))}
+</section>

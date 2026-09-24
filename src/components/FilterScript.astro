@@ -1,0 +1,15 @@
+{/* 카테고리 탭/사이드 필터 클릭 시 data-items 안의 항목을 보이거나 숨긴다. */}
+<script>
+  document.querySelectorAll<HTMLElement>("[data-filter]").forEach((bar) => {
+    const scope = document.querySelector(bar.getAttribute("data-scope") || "[data-items]");
+    bar.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>("[data-cat]");
+      if (!b || !scope) return;
+      bar.querySelectorAll("[data-cat]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      const c = b.getAttribute("data-cat");
+      scope.querySelectorAll<HTMLElement>("[data-category]").forEach((it) => {
+        it.hidden = !!c && it.getAttribute("data-category") !== c;
+      });
+    });
+  });
+</script>

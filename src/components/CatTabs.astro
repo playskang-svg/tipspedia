@@ -1,0 +1,16 @@
+---
+interface Props {
+  items: { data: { category?: string } }[];
+  allLabel?: string;
+}
+const { items, allLabel = "ALL" } = Astro.props;
+const cats = [...new Set(items.map((d) => d.data.category).filter(Boolean))];
+---
+<div class="row tabs" data-filter>
+  <button type="button" aria-pressed="true" data-cat="">{allLabel}</button>
+  {cats.map((c) => (
+    <button type="button" aria-pressed="false" data-cat={c}>
+      {c} <span class="n">{items.filter((d) => d.data.category === c).length}</span>
+    </button>
+  ))}
+</div>
