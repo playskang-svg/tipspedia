@@ -25,7 +25,7 @@
 
 주의할 점:
 - **`tags`(frontmatter의 자유 키워드)는 `/tags/<태그>` 페이지를 자동 생성하지만 `noindex`이고 사이트맵에서도 뺐다.** 글마다 거의 겹치지 않는 자유 키워드라 태그당 글이 1편뿐인 경우가 많아, 색인시키면 얇은 페이지가 대량으로 쌓여 SEO에 오히려 해롭다. 브라우징용 기능으로만 쓴다.
-- 데스크 라우트는 `/<데스크>/<slug>`(글)와 `/desks/<데스크>`(데스크 목록, 색인 대상)로 나뉜다. `/<데스크>` 단독 경로는 없다.
+- 데스크 라우트는 `/<데스크>/<slug>`(글)와 `/desks/<데스크>`(데스크 목록, 색인 대상)로 나뉜다. 예전 주소 `/<데스크>`·`/<데스크>/page/N`·`/archive`·`/sitemap.xml`은 `firebase.json`의 `redirects`가 새 주소로 301 넘긴다 — 데스크를 추가하면 리다이렉트도 같이 넣는다.
 - 이미지는 `astro:assets`로 Unsplash 원본을 빌드 시 webp로 최적화한다(`astro.config.mjs`의 `image.domains`). 검색은 Pagefind(정적 색인, `postbuild`에서 `dist/pagefind`를 만들고 `public/pagefind`에도 복사해 `astro dev`에서도 동작).
 - `npm install` 뒤 빌드해야 한다. 새 라이브러리를 들이기 전에 먼저 확인한다.
 
