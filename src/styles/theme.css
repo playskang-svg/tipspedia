@@ -8,9 +8,10 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --font-app:
-    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+    Pretendard, "Pretendard Variable", "Noto Sans KR", "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
+  --font-serif:
+    "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
 }
 
 /* Light theme values */

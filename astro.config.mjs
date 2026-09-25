@@ -12,8 +12,6 @@ const lastmodMap = buildLastmodMap(rootDir, desks.map((d) => d.key));
 
 export default defineConfig({
   site: site.url,
-  trailingSlash: "never",
-  build: { format: "file" },
   image: { domains: ["images.unsplash.com"] },
   i18n: {
     locales: ["ko"],

@@ -48,35 +48,9 @@ const rssHref = getRelativeLocaleUrl(
       : <meta name="robots" content="index, follow, max-image-preview:large" />}
 
     <!--
-      Font — Pretendard(본문)·Noto Serif KR(제목), 한글 서브셋 CDN.
-      rel=stylesheet는 렌더 블로킹이라 모바일 저속망에서 LCP를 크게 늦춘다(폰트 자체의
-      font-display:swap과는 별개 문제 — CSS 파일 자체가 먼저 도착해야 한다).
-      preload+onload로 비동기 전환해 첫 페인트를 막지 않고, 폰트는 도착하는 대로 교체한다.
+      웹폰트를 내려받지 않는다 — 본문은 기기에 설치된 한글 폰트(Pretendard가 있으면 Pretendard)를 쓴다.
+      tipspedia 실측에서 폰트 CDN 요청이 LCP를 가장 크게 늦췄다.
     -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-      />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap"
-      />
-    </noscript>
 
     <!-- Primary meta -->
     <title>{title}</title>

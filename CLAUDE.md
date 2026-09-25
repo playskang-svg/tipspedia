@@ -39,12 +39,14 @@ npm run build                   # 빌드 → dist/ (Pagefind 검색 색인이 po
 npm run preview                 # dist/를 그대로 미리보기 (Firebase에 올라갈 결과물과 동일)
 ```
 
-## 배포 — autopub_f (Firebase Hosting)
+## 배포 — Cloudflare Workers (정적 에셋)
 
-- Firebase 프로젝트 `tipspedia-kr`, 기본 사이트 `tipspedia-kr.web.app`, 도메인 `tipspedia.kr`(루트) · `www.tipspedia.kr`(루트로 넘김).
-- **브랜치 → PR → main 머지**하면 `.github/workflows/firebase-hosting-merge.yml`이 빌드 검증 후 배포한다. PR에서는 검증만 한다.
-- Cloudflare(wrangler)로 배포하지 않는다. DNS는 Cloudflare 존 `tipspedia.kr`에 있고 레코드는 반드시 DNS only(회색 구름).
-- 도메인 재연결: `node .github/autopub_f/firebase-domain.mjs --project tipspedia-kr --domain tipspedia.kr` (원본 `~/dev/skill/autopub_f`).
+- Worker 이름 `tipspedia`, 도메인 `tipspedia.kr` · `www.tipspedia.kr`(2026-09-25 사용자 결정으로 `notebook.tipspedia.kr`과 동일하게 Firebase Hosting에서 Cloudflare Workers 정적 에셋 서빙으로 전환). Worker 스크립트 없이 `dist/`를 정적 에셋으로만 서빙한다 — 설정은 `wrangler.jsonc`.
+- **웹폰트를 내려받지 않는다** — `notebook.tipspedia.kr`과 동일하게 시스템 한글 폰트(`Pretendard, "Noto Sans KR", ...`)를 사용하여 모바일 LCP 지연을 제거하고 PageSpeed 100점을 달성한다.
+- **브랜치 → PR → main 머지**하면 `.github/workflows/deploy.yml`이 빌드 검증 후 `wrangler deploy`한다. PR에서는 검증만 한다.
+- 저장소 시크릿: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+- 커스텀 도메인은 `wrangler.jsonc`의 `routes`(`custom_domain: true`)가 연결한다. Workers 커스텀 도메인은 프록시(주황 구름)가 정상이다.
+- 헤더(캐시·보안)는 `public/_headers`, 레거시 주소 301 리다이렉트는 `public/_redirects`. 빌드 때 `dist/`로 복사되고 wrangler가 읽는다.
 
 ## 지켜야 할 것
 

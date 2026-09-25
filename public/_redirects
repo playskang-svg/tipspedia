@@ -1,0 +1,16 @@
+/money /desks/money/ 301
+/money/page/* /desks/money/:splat 301
+/refund /desks/refund/ 301
+/refund/page/* /desks/refund/:splat 301
+/phishing /desks/phishing/ 301
+/phishing/page/* /desks/phishing/:splat 301
+/documents /desks/documents/ 301
+/documents/page/* /desks/documents/:splat 301
+/news /desks/news/ 301
+/news/page/* /desks/news/:splat 301
+/stock /desks/stock/ 301
+/stock/page/* /desks/stock/:splat 301
+/sites /desks/sites/ 301
+/sites/page/* /desks/sites/:splat 301
+/archive /archives/ 301
+/sitemap.xml /sitemap-index.xml 301

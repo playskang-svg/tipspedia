@@ -2,14 +2,14 @@
   "name": "tipspedia",
   "private": true,
   "type": "module",
-  "description": "팁스피디아(tipspedia.kr) — 생활꿀팁·생활정보 뉴스룸. Astro 정적 빌드 → Firebase Hosting",
+  "description": "팁스피디아(tipspedia.kr) — 생활꿀팁·생활정보 뉴스룸. Astro 정적 빌드 → Cloudflare Workers",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "pagefind --site dist --glob \"**/*.html\" && cp -r dist/pagefind public/",
+    "postbuild": "pagefind --site dist --glob \"**/*.html\" && node -e \"import('node:fs').then(fs=>fs.cpSync('dist/pagefind','public/pagefind',{recursive:true,force:true}))\"",
     "preview": "astro preview",
     "check": "node scripts/check-content.mjs && astro check && npm run build",
-    "deploy": "npm run check && firebase deploy --only hosting --project tipspedia-kr"
+    "deploy": "npm run check && npx wrangler deploy"
   },
   "engines": {
     "node": ">=20"
@@ -33,6 +33,10 @@
     "@pagefind/default-ui": "^1.5.2",
     "@types/lodash.kebabcase": "^4.1.9",
     "pagefind": "^1.5.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.137.0"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }
