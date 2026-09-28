@@ -69,6 +69,7 @@ const showInfoStrip = infoStrip.some(([, v]) => v);
   ogImage={ogImage}
   pubDatetime={d.date}
   {modDatetime}
+  noindex={Boolean(desk.noindex)}
 >
   <Header />
 
@@ -80,7 +81,7 @@ const showInfoStrip = infoStrip.some(([, v]) => v);
     data-pagefind-body
   >
     <p class="text-muted-foreground text-sm">
-      <a href={`/desks/${desk.key}`} class="hover:text-accent">{desk.label}</a>
+      <a href={`/desks/${desk.key}/`} class="hover:text-accent">{desk.label}</a>
       <span aria-hidden="true"> · </span>
       <span>{d.category}</span>
     </p>

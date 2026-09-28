@@ -65,7 +65,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
         {
           desks.map(d => (
             <li class="border-border rounded border p-3">
-              <a href={`/desks/${d.key}`} class="text-accent font-medium hover:underline">
+              <a href={`/desks/${d.key}/`} class="text-accent font-medium hover:underline">
                 {d.label}
               </a>
               <p class="text-muted-foreground mt-1 text-sm">{d.lede}</p>
