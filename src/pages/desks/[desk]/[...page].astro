@@ -25,7 +25,11 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 const { page, desk } = Astro.props;
 ---
 
-<Layout title={`${desk.label} | ${config.site.title}`} description={desk.lede}>
+<Layout
+  title={`${desk.label} | ${config.site.title}`}
+  description={desk.lede}
+  noindex={Boolean(desk.noindex)}
+>
   <Header />
 
   <Breadcrumb />
