@@ -10,6 +10,10 @@ keyline: 주식처럼 사고파는 펀드, ETF
 tags: ETF, 상장지수펀드, 지수추종
 keyword: ETF뜻
 source: 한국거래소, 금융감독원
+image: https://images.unsplash.com/photo-1689732888407-310424e3a372
+imageAlt: 어두운 화면에 띄운 주가 캔들 차트
+imageCredit: Austin Hervias
+imageCreditUrl: https://unsplash.com/@ahervias77?utm_source=tipspedia&utm_medium=referral
 ---
 
 ETF는 "Exchange Traded Fund"의 줄임말로, 우리말로는 상장지수펀드라고 부릅니다. 특정 지수(코스피200, S&P500 같은)의 움직임을 따라가도록 설계된 펀드인데, 일반 펀드와 달리 주식처럼 증권시장에 상장되어 실시간으로 사고팔 수 있다는 점이 핵심입니다. 뉴스에서 "ETF 순매수", "ETF 자금 유입" 같은 표현을 자주 접하지만 정작 정확한 뜻은 모르고 넘어가는 경우가 많아, 기본 개념부터 차근차근 정리했습니다.

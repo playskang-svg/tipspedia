@@ -12,6 +12,10 @@ keyword: 휴대폰명의도용
 pattern: 분실·유출된 신분증이나 악성 앱으로 빼낸 개인정보로 내 명의 휴대폰을 몰래 개통해 대포폰·소액결제·금융사기에 쓴다
 response: 엠세이퍼(msafer.or.kr)에서 가입사실현황조회와 가입제한을 하고, 모르는 회선은 통신사에 이용정지·명의도용 신고를 한 뒤 금융 안심차단을 건다
 report: 명의도용방지 상담센터 1670-1382 · 통신민원조정센터 080-3472-119 · 통신사 고객센터 114 · 경찰 112 · 금감원 1332
+image: https://images.unsplash.com/photo-1584433144859-1fc3ab64a957
+imageAlt: 자물쇠 아이콘이 떠 있는 스마트폰
+imageCredit: Dan Nelson
+imageCreditUrl: https://unsplash.com/@danny144?utm_source=tipspedia&utm_medium=referral
 ---
 
 내 명의로 몰래 개통된 휴대폰이 있는지는 한국정보통신진흥협회(KAIT)가 운영하는 명의도용방지서비스 엠세이퍼(msafer.or.kr)의 '가입사실현황조회'로 무료로 확인합니다. 같은 곳에서 '가입제한서비스'를 신청하면 내 명의의 휴대폰 신규 개통을 미리 막을 수 있습니다. 모르는 회선이 나오면 통신사에 이용정지와 명의도용 신고부터 하고, 금융 쪽 차단도 함께 거세요.

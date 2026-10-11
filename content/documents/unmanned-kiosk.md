@@ -12,6 +12,10 @@ keyword: 무인민원발급기
 where: 시·군·구청, 주민센터, 지하철역 등 설치 장소
 cost: 등·초본 200원, 가족관계증명서 500원(2026년 기준, 조례로 감면 가능)
 need: 본인 지문 또는 모바일 주민등록증
+image: https://images.unsplash.com/photo-1569235186275-626cb53b83ce
+imageAlt: 서랍이 열린 금속 서류 보관함
+imageCredit: Maksym Kaharlytskyi
+imageCreditUrl: https://unsplash.com/@qwitka?utm_source=tipspedia&utm_medium=referral
 ---
 
 무인민원발급기에서는 주민등록 등·초본, 가족관계증명서, 건축물대장 같은 서류를 창구에 가지 않고 뗄 수 있습니다. 본인 서류는 지문이나 모바일 주민등록증으로 본인 확인을 거치고, 등·초본과 가족관계증명서 수수료는 창구의 절반이지만 무료인 인터넷 발급보다는 비쌉니다. 가기 전에 정부24에서 가까운 설치 장소와 발급 가능한 서류, 운영 시간을 먼저 확인하세요.
