@@ -11,14 +11,33 @@ const { noMarginTop = false, class: className, ...attrs } = Astro.props;
 
 const t = useTranslations(Astro.currentLocale);
 const currentYear = new Date().getFullYear();
+const policyLinks = [
+  { href: "/about/", label: "소개" },
+  { href: "/editorial/", label: "편집 원칙" },
+  { href: "/contact/", label: "문의" },
+  { href: "/privacy/", label: "개인정보처리방침" },
+  { href: "/terms/", label: "이용약관" },
+];
 ---
 
 <footer
   class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
   {...attrs}
 >
+  <nav
+    aria-label="사이트 정보"
+    class="border-border text-muted-foreground flex flex-wrap justify-center gap-x-4 gap-y-1 border-t pt-4 text-sm"
+  >
+    {
+      policyLinks.map(link => (
+        <a href={link.href} class="hover:text-accent underline-offset-4 hover:underline">
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
   <div
-    class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
+    class="flex flex-col items-center justify-between py-4 sm:flex-row-reverse"
   >
     <Socials />
     <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
