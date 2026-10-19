@@ -23,7 +23,7 @@ imageCreditUrl: https://unsplash.com/@cardmapr?utm_source=tipspedia&utm_medium=r
 
 | 구분 | 여신금융협회 카드포인트 통합조회·계좌입금 | 금융결제원 어카운트인포 |
 |---|---|---|
-| 접속 | 누리집 www.cardpoint.or.kr, 휴대폰은 앱 설치 없이 m.cardpoint.or.kr | 누리집 www.payinfo.or.kr(데스크톱·노트북 전용), 휴대폰은 어카운트인포 앱 |
+| 접속 | [여신금융협회 카드포인트 통합조회](https://www.cardpoint.or.kr/), 휴대폰은 앱 설치 없이 [모바일 페이지](https://m.cardpoint.or.kr/) | [금융결제원 어카운트인포](https://www.payinfo.or.kr/)(데스크톱·노트북 전용), 휴대폰은 어카운트인포 앱 |
 | 본인 인증 | 휴대폰·카드·아이핀 중 하나 | 주민등록번호와 그 명의 인증서, 휴대폰 추가 인증 |
 | 이용 대상 | 외국인을 포함한 개인회원(법인회원 불가) | 개인(2021년 출시 당시 금융위원회 안내로는 내국인만) |
 | 이런 분께 편리 | 금융권 인증서가 없는 경우 | 금융권 인증서(바이오 인증 포함)가 있는 경우 |
@@ -44,7 +44,7 @@ imageCreditUrl: https://unsplash.com/@cardmapr?utm_source=tipspedia&utm_medium=r
 
 ### 여신금융협회 카드포인트 통합조회
 
-1. www.cardpoint.or.kr 첫 화면에서 '통합조회&계좌입금'을 누릅니다. 회원가입 없이 '비회원 조회하기'로도 쓸 수 있습니다.
+1. [카드포인트 통합조회 누리집](https://www.cardpoint.or.kr/) 첫 화면에서 '통합조회&계좌입금'을 누릅니다. 회원가입 없이 '비회원 조회하기'로도 쓸 수 있습니다.
 2. 이용약관과 개인정보 수집·이용에 동의합니다.
 3. 본인 인증을 하고 위임 동의를 합니다.
 4. 현금화할 수 있는 카드포인트를 조회합니다.
@@ -55,7 +55,7 @@ imageCreditUrl: https://unsplash.com/@cardmapr?utm_source=tipspedia&utm_medium=r
 
 ### 금융결제원 어카운트인포
 
-1. www.payinfo.or.kr 첫 화면에서 '카드포인트 현금화'를 누릅니다.
+1. [어카운트인포 누리집](https://www.payinfo.or.kr/) 첫 화면에서 '카드포인트 현금화'를 누릅니다.
 2. 개인정보 수집 등에 동의합니다.
 3. 인증서와 휴대폰으로 본인 인증을 합니다.
 4. 서비스 이용 위임 동의를 합니다.
