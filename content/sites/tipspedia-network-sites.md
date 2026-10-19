@@ -9,6 +9,10 @@ summary: 팁스피디아를 만든 팀이 함께 운영하는 다른 사이트�
 keyline: 이사·여행·생활·수리까지, 한 팀이 만든 사이트 모음
 tags: 사이트모음, 팁스피디아 네트워크
 keyword: 팁스피디아 사이트모음
+image: https://images.unsplash.com/photo-1544197150-b99a580bb7a8
+imageAlt: 서버 랙에 꽂힌 파란 랜 케이블
+imageCredit: Jordan Harrison
+imageCreditUrl: https://unsplash.com/@jouwdan?utm_source=tipspedia&utm_medium=referral
 ---
 
 팁스피디아를 만든 팀은 주제별로 여러 사이트를 따로 운영합니다. 한 사이트가 모든 주제를 얕게 다루기보다, 주제마다 깊이 있게 다루는 사이트를 따로 두는 편이 검색하는 분들께 더 정확한 정보를 드릴 수 있다고 판단했기 때문입니다. 예를 들어 이사·집수리처럼 견적과 절차가 복잡한 주제는 그 주제만 전담하는 사이트가 최신 정보를 더 촘촘히 반영할 수 있고, 반려동물이나 여행처럼 사진과 경험 정보가 중요한 주제도 마찬가지입니다. 지역별로 조건이 크게 달라지는 주제 역시 지역 전담 사이트를 따로 두는 편이 방문자에게 더 정확합니다. 아래에 분야별로 정리했습니다.

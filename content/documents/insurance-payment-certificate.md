@@ -12,6 +12,10 @@ keyword: 4대보험완납증명서
 where: 사회보험통합징수포털·국민건강보험공단
 cost: 고용·산재분 수수료 없음, 건강·연금분은 공단 확인(2026년 9월)
 need: 공동인증서(사업장), 간편인증 등(개인)
+image: https://images.unsplash.com/photo-1544383835-bda2bc66a55d
+imageAlt: 이름표 칸이 줄지어 있는 나무 서류함
+imageCredit: Jan Antonin Kolar
+imageCreditUrl: https://unsplash.com/@jankolar?utm_source=tipspedia&utm_medium=referral
 ---
 
 4대보험 완납증명서는 건강보험·국민연금·고용보험·산재보험료를 밀린 것 없이 냈다는 사실을 확인해 주는 서류입니다. 사업장은 사회보험통합징수포털에서 공동인증서로, 개인은 국민건강보험공단 누리집이나 건강보험25시 앱에서 떼며, 지사 방문과 ARS 발급도 됩니다. 보험료를 방금 냈다면 반영까지 영업일로 2~3일이 걸릴 수 있으니 제출 기한보다 여유 있게 발급하세요.

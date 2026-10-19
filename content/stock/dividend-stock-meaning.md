@@ -10,6 +10,10 @@ keyline: 이익의 일부를 주주에게 나눠주는 회사의 주식
 tags: 배당주, 배당수익률, 배당기준일
 keyword: 배당주뜻
 source: 한국거래소, 금융감독원
+image: https://images.unsplash.com/photo-1633158829875-e5316a358c6f
+imageAlt: 동전이 가득 든 유리병 위에서 자라는 새싹
+imageCredit: Towfiqu barbhuiya
+imageCreditUrl: https://unsplash.com/@towfiqu999999?utm_source=tipspedia&utm_medium=referral
 ---
 
 배당주는 회사가 벌어들인 이익 중 일부를 현금이나 주식으로 주주에게 정기적으로 나눠주는 주식을 뜻합니다. 특정 종목을 지칭하는 공식 분류라기보다, 꾸준히 배당을 지급해 온 종목을 시장에서 통칭하는 표현입니다. 은퇴 후 생활비나 정기적인 현금흐름을 기대하는 투자자들이 관심을 갖는 경우가 많지만, 배당이 법적으로 보장된 것은 아니라는 점을 먼저 이해해야 합니다.

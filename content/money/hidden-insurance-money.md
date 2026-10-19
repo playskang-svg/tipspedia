@@ -9,6 +9,10 @@ summary: 청구하지 않은 중도·만기·휴면보험금은 생명·손해�
 keyline: 휴면보험금엔 이자가 없습니다, 조회는 내보험찾아줌 한 곳에서
 tags: 숨은보험금, 내보험찾아줌, 휴면보험금, 만기보험금, 상속인 보험 조회
 keyword: 내숨은보험금찾기
+image: https://images.unsplash.com/photo-1747907378400-7d77a8928f8b
+imageAlt: 빗방울이 맺힌 투명 우산을 올려다본 모습
+imageCredit: qi
+imageCreditUrl: https://unsplash.com/@maxshq?utm_source=tipspedia&utm_medium=referral
 ---
 
 지급할 금액이 정해졌는데 아직 청구하지 않은 '숨은 보험금'은 생명보험협회와 손해보험협회가 함께 운영하는 '내보험찾아줌'에서 본인인증만 하면 모든 생명·손해보험사 것을 한 번에 조회할 수 있습니다. 살아 있는 본인의 숨은 보험금은 그 자리에서 간편청구까지 됩니다. 만기가 지나면 붙는 이자가 줄고, 소멸시효가 지난 휴면보험금에는 이자가 붙지 않으니 조회부터 해 두는 편이 좋습니다.

@@ -10,6 +10,10 @@ keyline: 없는 주식을 빌려서 먼저 파는 거래
 tags: 공매도, 대차거래, 공매도금지
 keyword: 공매도뜻
 source: 금융위원회, 한국거래소
+image: https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3
+imageAlt: 어두운 화면에 띄운 주가 캔들 차트
+imageCredit: Maxim Hopman
+imageCreditUrl: https://unsplash.com/@nampoh?utm_source=tipspedia&utm_medium=referral
 ---
 
 공매도는 "가지고 있지 않은 주식을 먼저 판 뒤, 나중에 사서 갚는" 거래입니다. 주가가 오를 것을 기대하고 사는 일반적인 매매와 반대로, 주가가 내릴 것을 기대할 때 활용하는 거래 방식입니다. 뉴스에서 "공매도 잔고", "공매도 과열종목" 같은 표현이 자주 나오지만, 정확한 거래 구조를 모르면 왜 논란이 되는지 이해하기 어렵습니다.

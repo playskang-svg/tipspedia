@@ -10,6 +10,10 @@ keyline: 회사가 새 주식을 발행해 돈을 받는 것
 tags: 유상증자, 신주발행, 주주배정
 keyword: 유상증자뜻
 source: 금융감독원, 한국거래소
+image: https://images.unsplash.com/photo-1760000843601-2070baed2478
+imageAlt: 강과 다리 너머로 고층 타워가 보이는 서울 도심
+imageCredit: JIWON KANG
+imageCreditUrl: https://unsplash.com/@jiwon_kang?utm_source=tipspedia&utm_medium=referral
 ---
 
 유상증자는 회사가 새로운 주식을 발행하고, 그 주식을 사는 사람에게서 돈을 받아 회사의 자본을 늘리는 것을 말합니다. 회사 입장에서는 빚을 지지 않고 돈을 마련하는 방법이고, 투자자 입장에서는 전체 주식 수가 늘어나는 일이라 주가에 영향을 줍니다. 보유한 종목의 유상증자 공시를 봤을 때 무조건 나쁜 소식으로 받아들이기보다, 방식과 목적을 함께 확인하는 것이 정확한 판단에 도움이 됩니다.
