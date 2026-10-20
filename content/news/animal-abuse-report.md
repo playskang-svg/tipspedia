@@ -2,6 +2,7 @@
 title: 동물학대 신고 방법, 어디로 어떻게 해야 하는지
 slug: animal-abuse-report
 desk: news
+noindex: true
 category: 반려동물
 type: 안전
 source: 농림축산식품부, 경찰청

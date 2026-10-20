@@ -2,6 +2,7 @@
 title: 팁스피디아가 함께 만든 사이트 모음 — 이름과 주소 한 번에
 slug: tipspedia-network-sites
 desk: sites
+noindex: true
 category: 사이트모음
 date: 2026-09-13
 checked: 2026-09-13

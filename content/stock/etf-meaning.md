@@ -2,6 +2,7 @@
 title: ETF 뜻, 펀드와 뭐가 다른지 한 번에 정리
 slug: etf-meaning
 desk: stock
+noindex: true
 category: 용어
 date: 2026-09-13
 checked: 2026-09-13

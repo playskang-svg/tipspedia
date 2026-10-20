@@ -28,6 +28,7 @@ const posts = defineCollection({
     tags: z.preprocess(splitTags, z.array(z.string())).default([]),
     author: z.string().optional(),
     draft: z.coerce.boolean().default(false),
+    noindex: z.coerce.boolean().default(false),
     lead: z.coerce.boolean().default(false),
     image: z.url().optional(),
     imageAlt: z.string().optional(),

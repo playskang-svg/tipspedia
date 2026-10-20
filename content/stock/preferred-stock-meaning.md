@@ -2,6 +2,7 @@
 title: 우선주 뜻, 보통주와 배당·의결권이 어떻게 다른가
 slug: preferred-stock-meaning
 desk: stock
+noindex: true
 category: 용어
 date: 2026-09-13
 checked: 2026-09-13

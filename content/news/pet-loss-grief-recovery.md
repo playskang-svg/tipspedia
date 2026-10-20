@@ -2,6 +2,7 @@
 title: 펫로스 극복하는 법, 반려동물을 떠나보낸 뒤 챙길 것
 slug: pet-loss-grief-recovery
 desk: news
+noindex: true
 category: 반려동물
 type: 생활
 source: 대한수의사회

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 function parseFrontmatter(raw) {
-  const m = raw.match(/^---\n([\s\S]*?)\n---/);
+  const m = raw.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---/);
   if (!m) return {};
   const data = {};
   for (const line of m[1].split("\n")) {
@@ -12,6 +12,20 @@ function parseFrontmatter(raw) {
     if (kv) data[kv[1]] = kv[2].trim();
   }
   return data;
+}
+
+/** frontmatter에 `noindex: true`인 글의 URL 경로(/desk/slug) 집합. sitemap에서 뺀다. */
+export function buildNoindexPaths(rootDir, deskKeys) {
+  const set = new Set();
+  for (const desk of deskKeys) {
+    const dir = path.join(rootDir, "content", desk);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".md"))) {
+      const d = parseFrontmatter(fs.readFileSync(path.join(dir, f), "utf8"));
+      if (d.slug && d.noindex === "true") set.add(`/${desk}/${d.slug}`);
+    }
+  }
+  return set;
 }
 
 /** @returns {Map<string, string>} URL 경로(/desk/slug) → YYYY-MM-DD */

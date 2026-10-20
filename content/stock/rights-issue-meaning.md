@@ -2,6 +2,7 @@
 title: 유상증자 뜻, 주가에 왜 영향을 주는지 정리
 slug: rights-issue-meaning
 desk: stock
+noindex: true
 category: 용어
 date: 2026-09-13
 checked: 2026-09-13

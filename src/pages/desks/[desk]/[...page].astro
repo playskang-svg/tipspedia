@@ -23,9 +23,19 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 }
 
 const { page, desk } = Astro.props;
+// 2페이지 이후 목록, 그리고 글이 전부 noindex인 데스크 허브는 색인에서 뺀다.
+const { byDesk } = await getSite();
+const deskPosts = byDesk[desk.key] ?? [];
+const hubNoindex =
+  page.currentPage > 1 || (deskPosts.length > 0 && deskPosts.every(p => p.data.noindex));
+const pageSuffix = page.currentPage > 1 ? ` (${page.currentPage}페이지)` : "";
 ---
 
-<Layout title={`${desk.label} | ${config.site.title}`} description={desk.lede}>
+<Layout
+  title={`${desk.label}${pageSuffix} | ${config.site.title}`}
+  description={desk.lede}
+  noindex={hubNoindex}
+>
   <Header />
 
   <Breadcrumb />

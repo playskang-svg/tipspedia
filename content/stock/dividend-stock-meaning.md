@@ -2,6 +2,7 @@
 title: 배당주 뜻, 배당수익률 계산법과 확인할 지표
 slug: dividend-stock-meaning
 desk: stock
+noindex: true
 category: 용어
 date: 2026-09-13
 checked: 2026-09-13

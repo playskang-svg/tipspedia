@@ -2,6 +2,7 @@
 title: 공매도 뜻, 왜 논란이 되는지 구조부터 정리
 slug: short-selling-meaning
 desk: stock
+noindex: true
 category: 용어
 date: 2026-09-13
 checked: 2026-09-13

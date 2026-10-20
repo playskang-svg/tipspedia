@@ -55,7 +55,7 @@ date: 2026-09-11
 - 담당: 팁스피디아 편집팀
 - 연락처: [cosmos0302@kakao.com](mailto:cosmos0302@kakao.com)
 
-개인정보 침해에 대한 신고나 상담은 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr), 개인정보분쟁조정위원회(1833-6972, www.kopico.go.kr)에도 할 수 있습니다.
+개인정보 침해에 대한 신고나 상담은 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr), 개인정보분쟁조정위원회(1833-6972, [www.kopico.go.kr](https://www.kopico.go.kr/))에도 할 수 있습니다.
 
 ## 9. 방침의 변경
 
