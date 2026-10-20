@@ -1,13 +1,10 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import { getSite } from "@/utils/getSite";
-import config, { desks } from "@/config";
-import { site as rootSite } from "../../site.config.mjs";
+import { desks } from "@/config";
 
-const locale = Astro.currentLocale ?? config.site.lang;
 const { all: sortedPosts, byDesk } = await getSite();
 
 // 대표 추천 포스트 (리드 포스트 및 최신 포스트 선별)
@@ -215,7 +212,7 @@ const TIPS_FAQS = [
             return (
               <article class="directory-card">
                 <!-- Thumbnail Image Area -->
-                <a class="directory-card-image" href={postUrl} tabIndex={-1} aria-hidden="true">
+                <a class="directory-card-image" href={postUrl} tabindex={-1} aria-hidden="true">
                   <img
                     src={data.image ?? "/og-image.jpg"}
                     alt={data.imageAlt ?? data.title}
