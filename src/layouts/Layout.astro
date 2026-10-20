@@ -5,6 +5,7 @@ import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
 import "@/styles/global.css";
+import "@/styles/luxury-blue-theme.css";
 
 type Props = {
   title?: string;
@@ -35,7 +36,8 @@ const rssHref = getRelativeLocaleUrl(
 <html
   dir={site.dir ?? "ltr"}
   lang={Astro.currentLocale ?? site.lang}
-  class="overflow-y-scroll scroll-smooth"
+  class="overflow-y-scroll scroll-smooth dark"
+  data-theme="dark"
 >
   <head>
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-GG7R8BEC9X"></script>
@@ -49,18 +51,14 @@ const rssHref = getRelativeLocaleUrl(
     </script>
 
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href={getAssetPath("favicon.svg")} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#050b14" />
     {noindex
       ? <meta name="robots" content="noindex, follow" />
       : <meta name="robots" content="index, follow, max-image-preview:large" />}
-
-    <!--
-      웹폰트를 내려받지 않는다 — 본문은 기기에 설치된 한글 폰트(Pretendard가 있으면 Pretendard)를 쓴다.
-      tipspedia 실측에서 폰트 CDN 요청이 LCP를 가장 크게 늦췄다.
-    -->
 
     <!-- Primary meta -->
     <title>{title}</title>
@@ -93,9 +91,6 @@ const rssHref = getRelativeLocaleUrl(
       href={new URL(rssHref, Astro.site)}
     />
 
-    <!-- Filled at runtime by theme.ts to match the current background colour -->
-    <meta name="theme-color" content="" />
-
     <!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) -->
     <slot name="head" />
 
@@ -124,32 +119,16 @@ const rssHref = getRelativeLocaleUrl(
       ></script>
     )}
 
-    <!--
-      Inline FOUC-prevention script: sets data-theme on <html> before
-      the browser paints. Runs synchronously, no defer/async.
-    -->
-    <script is:inline>
-      (function () {
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches;
-        const theme = stored ?? (prefersDark ? "dark" : "light");
-        const root = document.firstElementChild;
-        root?.setAttribute("data-theme", theme);
-        root?.classList.toggle("dark", theme === "dark");
-        window.__theme = { value: theme };
-      })();
-    </script>
-
     <ClientRouter />
   </head>
   <body
-    class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
+    class="bg-[#050b14] font-app text-foreground selection:bg-sky-500/30 selection:text-sky-200 flex min-h-svh flex-col relative"
   >
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="ambient-glow glow-top-left"></div>
+      <div class="ambient-glow glow-center-right"></div>
+      <div class="ambient-glow glow-bottom-left"></div>
+    </div>
     <slot />
-    <script>
-      import "@/scripts/theme";
-    </script>
   </body>
 </html>

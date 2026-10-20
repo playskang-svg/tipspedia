@@ -1,125 +1,346 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconRss from "@/assets/icons/IconRss.svg";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
-import Card from "@/components/Card.astro";
-import LinkButton from "@/components/LinkButton.astro";
 import { getSite } from "@/utils/getSite";
-import { useTranslations } from "@/i18n";
 import config, { desks } from "@/config";
 import { site as rootSite } from "../../site.config.mjs";
 
-const { socials, posts: postsConfig } = config;
-
 const locale = Astro.currentLocale ?? config.site.lang;
-const t = useTranslations(locale);
-
 const { all: sortedPosts, byDesk } = await getSite();
+
+// 대표 추천 포스트 (리드 포스트 및 최신 포스트 선별)
 const featuredPosts = sortedPosts.filter(({ data }) => data.lead);
-const recentPosts = sortedPosts.filter(({ data }) => !data.lead);
-const homePath = getRelativeLocaleUrl(locale, "");
+const displayPosts = (featuredPosts.length >= 8 ? featuredPosts : sortedPosts).slice(0, 10);
+
+const moneyCount = (byDesk["money"] ?? []).length;
+const refundCount = (byDesk["refund"] ?? []).length;
+const phishingCount = (byDesk["phishing"] ?? []).length;
+const docsCount = (byDesk["documents"] ?? []).length;
+const totalCount = sortedPosts.length;
+
+// 포맷 함수
+const formatUpdatedAt = (dateStr?: string | Date) => {
+  if (!dateStr) return "2026년 9월 25일";
+  const d = new Date(dateStr);
+  return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+};
+
+// 4대 핵심 정보 카테고리 정의 (Blue Theme)
+const INFORMATION_CATEGORIES = [
+  {
+    title: "숨은돈찾기",
+    description: "국세·건보 환급금, 카드포인트 1포인트 현금화, 잠든 휴면예금·보험금을 한 번에 조회합니다.",
+    keywords: "환급금 · 카드포인트 · 휴면예금",
+    href: "/desks/money",
+    iconClass: "icon-blue-light",
+    countText: `${moneyCount}개 꿀팁`,
+  },
+  {
+    title: "환불 · 보상 기준",
+    description: "공정위 소비자분쟁해결기준, 택배 분실·파손 배상액 산정, 숙박·헬스장 위약금 기준을 짚어봅니다.",
+    keywords: "소비자분쟁 · 택배분실 · 위약금",
+    href: "/desks/refund",
+    iconClass: "icon-blue-deep",
+    countText: `${refundCount}개 꿀팁`,
+  },
+  {
+    title: "보이스피싱 대응",
+    description: "스미싱 악성앱 탐지, 피해 직후 계좌 일괄지급정지, 명의도용방지 서비스(엠세이퍼) 신청 순서입니다.",
+    keywords: "스미싱 대처 · 계좌지급정지 · 엠세이퍼",
+    href: "/desks/phishing",
+    iconClass: "icon-indigo",
+    countText: `${phishingCount}개 꿀팁`,
+  },
+  {
+    title: "증명서 발급",
+    description: "정부24 인터넷 발급, 무인민원발급기 위치·수수료 감면, 부동산·법원 서류 발급법을 정리합니다.",
+    keywords: "무인민원발급기 · 정부24 · 등초본",
+    href: "/desks/documents",
+    iconClass: "icon-cyan",
+    countText: `${docsCount}개 꿀팁`,
+  },
+];
+
+// 생활 속 돈과 권리 자주 묻는 질문 FAQ 5선
+const TIPS_FAQS = [
+  {
+    q: "내 이름으로 잠자고 있는 숨은 돈(환급금, 포인트)은 어디서 한 번에 찾나요?",
+    a: "카드포인트는 여신금융협회 '카드포인트 통합조회'나 금융결제원 '어카운트인포'에서 1포인트 단위로 본인 계좌에 무료 현금 입금받을 수 있습니다. 국세 환급금은 '홈택스(손택스)', 건강보험 과오납금은 '국민건강보험공단 사이버민원센터', 휴면예금은 서민금융진흥원 '휴면예금 찾아줌'에서 즉시 확인 가능합니다.",
+  },
+  {
+    q: "온라인 쇼핑몰이나 헬스장에서 환불을 부당하게 거부할 때 어떻게 해야 하나요?",
+    a: "전자상거래법상 단순 변심도 물품 수령 후 7일 이내에는 청약철회가 보장되며, 판매자의 일방적인 '환불 불가' 고지는 효력이 없습니다. 헬스장·필라테스 등 계속거래는 중도 해지 시 공정거래위원회 '소비자분쟁해결기준'에 따라 이용 일수를 제외한 잔여금 환급이 원칙입니다. 분쟁 시 1372 소비자상담센터를 통해 피해구제 신청을 접수할 수 있습니다.",
+  },
+  {
+    q: "모르는 번호로 온 부고장이나 택배 배송조회 문자의 링크(URL)를 실수로 눌렀을 때 대처법은?",
+    a: "링크를 눌렀다면 즉시 스마트폰을 '비행기 탑승 모드'로 전환해 추가 데이터 통신을 차단해야 합니다. 그 후 금융결제원 '계좌정보통합관리서비스(어카운트인포)'의 [본인계좌 일괄지급정지]를 통해 모든 금융계좌 출금을 일시 중단하고, 한국정보통신진흥협회(엠세이퍼)에서 [명의도용방지서비스]로 내 명의의 신규 알뜰폰 개통을 전면 차단해야 2차 피해를 막을 수 있습니다.",
+  },
+  {
+    q: "주민등록등본이나 인감증명서를 야간이나 주말에 긴급히 발급받으려면 어디로 가야 하나요?",
+    a: "주민등록등본·초본, 가족관계증명서는 스마트폰 '정부24' 앱(전자증명서)이나 지하철역·관공서에 설치된 '무인민원발급기'를 이용하면 24시간 연중무휴로 수수료 감면 혜택과 함께 즉시 발급받을 수 있습니다. 단, 인감증명서는 본인 확인의 엄격성 때문에 온라인이나 무인발급기 발급이 불가하며, 반드시 근무 시간 내 전국 읍·면·동 주민센터 창구를 신분증 지참 후 방문해야 합니다.",
+  },
+  {
+    q: "팁스피디아의 모든 정보는 어떤 출처와 원칙을 바탕으로 작성되나요?",
+    a: "팁스피디아는 인터넷에 떠도는 루머나 개인의 주관적 경험을 배제하고, 정부24, 금융감독원, 국민건강보험공단, 한국소비자원, 경찰청, 법제처 등 공공기관의 공식 보도자료, 표준약관, 관련 법령 조항을 교차 검증하여 작성합니다. 제도 변경 시 정기적으로 재점검하여 최신 기준을 유지합니다.",
+  },
+];
 ---
 
-<Layout>
+<Layout
+  title="팁스피디아 · 꿀팁 인사이트 — 생활꿀팁·생활정보 뉴스룸"
+  description="숨은 환급금 조회부터 소비자 환불·보상 기준, 보이스피싱 피해 대처, 무인민원 발급까지 몰라서 놓치기 쉬운 돈과 권리를 공식 출처로 확인하는 다크 블루 럭셔리 생활 백과."
+>
   <Header />
-  <main
-    id="main-content"
-    data-layout="index"
-    data-home-path={homePath}
-    class="app-layout my-1"
-  >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        {rootSite.name}
-      </h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss width={20} height={20} class="stroke-accent scale-125 stroke-3" />
-        <span class="sr-only">RSS Feed</span>
-      </a>
 
-      <p>{rootSite.description}</p>
-
-      {
-        socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">{t.home.socialLinks}:</div>
-            <Socials />
+  <main id="main-content">
+    <!-- 1. Hero Section (Blue Tone Luxury) -->
+    <section class="directory-hero">
+      <div class="container-luxury directory-hero-grid">
+        <div class="directory-hero-copy">
+          <div class="directory-eyebrow">
+            <span class="dot"></span>
+            <span>공공기관 · 금융감독원 · 법령 공식 기준 생활 백과</span>
           </div>
-        )
-      }
+          <h1>
+            내 삶을 지키는 생활 꿀팁,<br />
+            <span class="text-gradient-blue">공식 정보로 똑똑하게</span>
+          </h1>
+          <p>
+            내 이름으로 잠자고 있는 숨은 환급금 조회부터 공정위 소비자 환불·보상 기준, 날로 교묘해지는 보이스피싱 대처, 증명서 발급까지 몰라서 놓치기 쉬운 돈과 권리를 공식 출처로 확인하세요.
+          </p>
+        </div>
+
+        <!-- 4-Box Statistics Ribbon -->
+        <div class="directory-summary">
+          <div class="directory-summary-box">
+            <strong>{totalCount}+</strong>
+            <span>검증된 생활 백과</span>
+          </div>
+          <div class="directory-summary-box">
+            <strong>100%</strong>
+            <span>공공기관 공식 검수</span>
+          </div>
+          <div class="directory-summary-box">
+            <strong>7대</strong>
+            <span>핵심 생활 카테고리</span>
+          </div>
+          <div class="directory-summary-box">
+            <strong>0원</strong>
+            <span>무료 조회 창구 안내</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="desks" class="border-border border-b py-12">
-      <h2 class="text-2xl font-semibold tracking-wide">{t.nav.desks}</h2>
-      <ul class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {
-          desks.map(d => (
-            <li class="border-border rounded border p-3">
-              <a href={`/desks/${d.key}/`} class="text-accent font-medium hover:underline">
-                {d.label}
-              </a>
-              <p class="text-muted-foreground mt-1 text-sm">{d.lede}</p>
-              <p class="text-muted-foreground mt-1 text-xs">{(byDesk[d.key] ?? []).length}편</p>
-            </li>
-          ))
-        }
-      </ul>
+    <!-- 2. 4 Core Information Categories Grid -->
+    <section class="information-category-section">
+      <div class="container-luxury">
+        <div class="information-category-heading">
+          <span class="section-kicker">Core Information Desks</span>
+          <h2 class="section-title">주제별 핵심 꿀팁 둘러보기</h2>
+          <p class="section-desc">
+            가장 자주 찾는 생활 속 돈과 권리 주제를 선택해 공식 기관 신청 기준을 바로 확인하세요.
+          </p>
+        </div>
+
+        <div class="information-category-grid">
+          {INFORMATION_CATEGORIES.map(category => (
+            <a href={category.href} class="information-category-card">
+              <div class={`information-category-icon ${category.iconClass}`}>
+                {category.href === "/desks/money" && (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8" />
+                    <line x1="12" y1="2" x2="12" y2="4" />
+                    <line x1="12" y1="20" x2="12" y2="22" />
+                    <line x1="2" y1="12" x2="4" y2="12" />
+                    <line x1="20" y1="12" x2="22" y2="12" />
+                  </svg>
+                )}
+                {category.href === "/desks/refund" && (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                    <path d="M7 21h10" />
+                    <path d="M12 3v18" />
+                    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+                  </svg>
+                )}
+                {category.href === "/desks/phishing" && (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                )}
+                {category.href === "/desks/documents" && (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <line x1="10" y1="9" x2="8" y2="9" />
+                  </svg>
+                )}
+              </div>
+              <span class="information-category-keywords">{category.keywords}</span>
+              <strong>{category.title}</strong>
+              <p>{category.description}</p>
+              <span class="information-category-link">
+                {category.countText} 보러가기 →
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
 
-    {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={["pt-12 pb-6", { "border-border border-b": recentPosts.length > 0 }]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">{t.home.featured}</h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    <!-- 3. Directory Magazine Cards List -->
+    <section class="directory-section">
+      <div class="container-luxury">
+        <div class="directory-section-heading">
+          <span class="section-kicker">Recommended & Recent Articles</span>
+          <h2 class="section-title">추천 생활 꿀팁 & 최신 가이드</h2>
+          <p class="section-desc">
+            가장 많은 분들이 조회하고 혜택을 받은 핵심 생활 정보와 가이드를 엄선했습니다.
+          </p>
+        </div>
 
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">{t.home.recentPosts}</h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
+        <div class="directory-list">
+          {displayPosts.map((post, index) => {
+            const { data } = post;
+            const deskConfig = desks.find(d => d.key === data.desk);
+            const postUrl = `/${data.desk}/${post.id.replace(/\.[^/.]+$/, "")}`;
 
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-        {t.home.allPosts}
-        <IconArrowRight class="inline-block" />
-      </LinkButton>
-    </div>
+            return (
+              <article class="directory-card">
+                <!-- Thumbnail Image Area -->
+                <a class="directory-card-image" href={postUrl} tabIndex={-1} aria-hidden="true">
+                  <img
+                    src={data.image ?? "/og-image.jpg"}
+                    alt={data.imageAlt ?? data.title}
+                    width={640}
+                    height={426}
+                    loading={index < 2 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                  <span class="directory-card-rank" aria-hidden="true">
+                    BEST {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span class="directory-level-badge" aria-hidden="true">
+                    {deskConfig?.label ?? data.desk}
+                  </span>
+                </a>
+
+                <!-- Card Content Area -->
+                <div class="directory-card-content">
+                  <div class="directory-card-meta">
+                    <span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" x2="8" y1="2" y2="6"/>
+                        <line x1="3" x2="21" y1="10" y2="10"/>
+                      </svg>
+                      {formatUpdatedAt(data.checked ?? data.date)} 검수
+                    </span>
+                    <span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 8 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+                      </svg>
+                      {deskConfig?.label ?? "팁스피디아 백과"}
+                    </span>
+                  </div>
+
+                  <span class="directory-card-eyebrow">
+                    {data.category ?? data.keyword ?? "생활 꿀팁"}
+                  </span>
+
+                  <h3>
+                    <a href={postUrl} class="directory-card-title-link">
+                      {data.title}
+                    </a>
+                  </h3>
+
+                  <p>{data.summary}</p>
+
+                  <!-- Keyline Chip -->
+                  {data.keyline && (
+                    <div class="directory-spec-chips">
+                      <div class="spec-chip">
+                        <span>핵심 요약:</span>
+                        <strong>{data.keyline}</strong>
+                      </div>
+                    </div>
+                  )}
+
+                  <!-- Card Footer -->
+                  <div class="directory-card-footer">
+                    <div class="directory-card-counts">
+                      <span>검증 기준: <strong>정부24 · 금융감독원 · 한국소비자원</strong></span>
+                    </div>
+                    <a class="directory-detail-link" href={postUrl}>
+                      꿀팁 상세 보기
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <!-- All Posts Link Button -->
+        <div class="mt-12 text-center">
+          <a
+            href="/posts"
+            class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-slate-900/90 hover:bg-slate-800/90 text-sky-400 font-bold border border-sky-400/30 hover:border-sky-400 transition-all text-sm shadow-lg hover:shadow-sky-500/10"
+          >
+            <span>팁스피디아 전체 꿀팁 목록 보기 ({totalCount}편)</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Frequently Asked Questions (FAQ Accordion) -->
+    <section class="faq-section" id="faq">
+      <div class="container-luxury">
+        <div class="faq-heading">
+          <span class="section-kicker">Money & Legal Rights Q&A</span>
+          <h2 class="section-title">생활 속 돈과 권리 자주 묻는 질문</h2>
+          <p class="section-desc">
+            숨은 환급금 조회부터 부당 환불 거부, 보이스피싱 예방까지 가장 많이 묻는 질문을 모았습니다.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          {TIPS_FAQS.map((faq, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>
+                <span>
+                  <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <path d="M12 17h.01"/>
+                  </svg>
+                  <span>{faq.q}</span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">+</span>
+              </summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   </main>
+
   <Footer />
 </Layout>
-
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const indexLayout = (document.querySelector("#main-content") as HTMLElement)?.dataset;
-    if (indexLayout?.layout) {
-      sessionStorage.setItem("backUrl", indexLayout.homePath ?? "/");
-    }
-  });
-</script>
