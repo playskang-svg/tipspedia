@@ -12,10 +12,10 @@ summary: 동물학대를 목격했을 때 신고 방법과 절차, 관련 법령
 keyline: 목격했다면 증거부터, 신고는 112와 지자체 둘 다
 tags: 동물학대신고, 동물보호법, 유기동물
 keyword: 동물학대신고
-image: https://images.unsplash.com/photo-1548199973-03cce0bbc87b
-imageAlt: 공원에서 활기차고 건강하게 뛰어노는 두 마리의 반려견
-imageCredit: Alvan Nee
-imageCreditUrl: https://unsplash.com/@alvannee?utm_source=tipspedia&utm_medium=referral
+image: /images/cards/animal-abuse-report.webp
+imageAlt: 동물학대 신고 방법, 어디로 어떻게 해야 하는지
+imageCredit: 팁스피디아 편집부
+imageCreditUrl: https://tipspedia.kr
 ---
 
 동물학대를 목격하면 어디로 신고해야 할지 몰라 그냥 넘어가는 경우가 많습니다. 동물보호법은 동물학대 행위를 명확히 규정하고 처벌 조항을 두고 있으며, 신고 창구도 정해져 있습니다. 목격 당시에는 당황해서 신고 방법을 찾아볼 여유가 없는 경우가 많아, 미리 절차를 알아 두면 실제 상황에서 더 빠르게 대응할 수 있습니다.

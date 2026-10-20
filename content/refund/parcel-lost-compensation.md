@@ -9,10 +9,10 @@ summary: 택배가 분실·파손되면 택배 표준약관에 따라 운송장 
 keyline: 가액 안 적으면 한도 50만원, 일부 분실·파손은 14일 안에 통지
 tags: 택배분실, 택배파손, 택배 표준약관, 택배 배상, 한국소비자원 피해구제
 keyword: 택배분실
-image: https://images.unsplash.com/photo-1771902875323-9c772bcfc9ea
-imageAlt: 건물 입구 복도에 찢어진 채 쌓인 택배 상자
-imageCredit: Linus Belanger
-imageCreditUrl: https://unsplash.com/@linusbelanger?utm_source=tipspedia&utm_medium=referral
+image: /images/cards/parcel-lost-compensation.webp
+imageAlt: 택배분실·파손 배상 기준, 가액 미기재 한도 50만원과 14일 통지
+imageCredit: 팁스피디아 편집부
+imageCreditUrl: https://tipspedia.kr
 ---
 
 택배가 분실되거나 파손되면 택배사가 공정거래위원회 「택배 표준약관」에 따라 배상합니다. 운송장에 물품 가액을 적었다면 그 가액이, 적지 않았다면 50만원 한도가 기준이고, 일부 분실·훼손은 물건을 받은 날부터 14일 안에 택배사에 알려야 합니다. 택배사가 배상을 미루거나 거부하면 1372 소비자상담센터 상담을 거쳐 한국소비자원 피해구제를 신청하면 됩니다.

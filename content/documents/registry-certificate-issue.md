@@ -12,10 +12,10 @@ keyword: 인터넷등기소등기부등본
 where: 대법원 인터넷등기소(iros.go.kr), 전국 등기소 창구, 무인발급기
 cost: 인터넷 열람 700원·발급 1,000원, 무인발급기 1,000원, 창구 1,200원(2026년 9월 기준)
 need: 부동산 주소(도로명 또는 지번), 인터넷 결제수단(신용카드·계좌이체 등)
-image: https://images.unsplash.com/photo-1708242152350-4c34d2ee5a4d
-imageAlt: 고층 아파트 단지와 공사 크레인이 늘어선 서울 풍경
-imageCredit: IRa Kang
-imageCreditUrl: https://unsplash.com/@lifeinkorea?utm_source=tipspedia&utm_medium=referral
+image: /images/cards/registry-certificate-issue.webp
+imageAlt: 인터넷등기소 등기부등본, 열람 700원과 발급 1,000원 차이
+imageCredit: 팁스피디아 편집부
+imageCreditUrl: https://tipspedia.kr
 ---
 
 부동산 등기부등본의 공식 이름은 '등기사항증명서'이고, 소유자가 아니어도 누구나 수수료를 내고 뗄 수 있습니다. 대법원 인터넷등기소에서 내용만 확인하려면 열람(700원)을, 기관에 낼 증명서가 필요하면 발급(1,000원)을 고르면 됩니다. 인터넷이 어렵다면 무인발급기(1,000원)나 전국 어느 등기소 창구(1,200원)에서도 뗄 수 있습니다.

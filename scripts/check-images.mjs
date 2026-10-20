@@ -28,3 +28,4 @@ console.log('\n--- 이미지 없는 글 목록 ---');
 for (const p of posts.filter(p => !p.hasImage)) {
   console.log(`[${p.desk}] ${p.file} - ${p.title}`);
 }
+

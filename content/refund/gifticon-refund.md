@@ -9,10 +9,10 @@ summary: 기프티콘은 산 날부터 7일 안이면 전액, 금액형은 60% �
 keyline: 7일 전액, 만료 뒤 90~95%, 환불 청구는 선물받은 사람
 tags: 기프티콘환불, 모바일상품권 환불, 상품권환불, 신유형 상품권 표준약관, 유효기간 연장
 keyword: 기프티콘환불
-image: https://images.unsplash.com/photo-1684377961632-a3e9dc0c0977
-imageAlt: 서울 골목의 작은 가게와 앞에 놓인 자판기
-imageCredit: Timothée Gidenne
-imageCreditUrl: https://unsplash.com/@timgid?utm_source=tipspedia&utm_medium=referral
+image: /images/cards/gifticon-refund.webp
+imageAlt: 기프티콘 환불, 받은 사람이 신청하고 만료 뒤엔 현금 90~95%
+imageCredit: 팁스피디아 편집부
+imageCreditUrl: https://tipspedia.kr
 ---
 
 흔히 기프티콘이라 부르는 모바일 상품권은 산 날부터 7일 안이면 전액을 환불받을 수 있고, 유효기간이 지나도 구매일부터 5년 안이면 남은 금액의 90%(5만원 초과 상품권은 95%, 포인트 같은 적립금으로 받으면 100%)를 돌려받을 수 있습니다. 환불을 청구할 권리는 원칙적으로 선물을 받아 마지막으로 가지고 있는 사람에게 있습니다. 쿠폰에 적힌 발행사(판매 앱) 고객센터에 먼저 신청하고, 거부당하면 [소비자분쟁해결기준 찾는 법](/refund/consumer-dispute-standard)을 확인한 뒤 1372 소비자상담센터를 거쳐 한국소비자원 피해구제로 넘어가면 됩니다.

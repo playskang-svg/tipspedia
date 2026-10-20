@@ -11,10 +11,10 @@ keyline: 배당은 먼저, 의결권은 없는 주식
 tags: 우선주, 보통주, 배당우선
 keyword: 우선주뜻
 source: 한국거래소, 금융감독원
-image: https://images.unsplash.com/photo-1559526324-4b87b5e36e44
-imageAlt: 주주 회의실에서 재무 제표와 주식 배당 보고서를 검토하는 투자자
-imageCredit: Austin Distel
-imageCreditUrl: https://unsplash.com/@austindistel?utm_source=tipspedia&utm_medium=referral
+image: /images/cards/preferred-stock-meaning.webp
+imageAlt: 우선주 뜻, 보통주와 배당·의결권이 어떻게 다른가
+imageCredit: 팁스피디아 편집부
+imageCreditUrl: https://tipspedia.kr
 ---
 
 우선주는 이익 배당이나 잔여재산 분배를 보통주보다 먼저(우선) 받을 수 있는 대신, 대부분 의결권이 없는 주식입니다. 종목명 뒤에 "우"라는 글자가 붙어 있으면 우선주라는 뜻입니다. 처음 증권 계좌를 개설하고 종목을 검색하다 보면 같은 회사인데 이름 뒤에 "우"가 붙은 종목이 따로 있어 헷갈리는 경우가 많은데, 둘의 차이를 알면 투자 판단에 도움이 됩니다.

@@ -12,10 +12,10 @@ summary: 펫로스증후군이 무엇이고 어떤 증상으로 나타나는지,
 keyline: 슬픔은 자연스러운 것, 혼자 견디지 않아도 됩니다
 tags: 펫로스, 펫로스증후군, 반려동물사별
 keyword: 펫로스극복
-image: https://images.unsplash.com/photo-1543466835-00a7907e9de1
-imageAlt: 따뜻한 햇살 아래서 평화롭게 휴식을 취하고 있는 강아지
-imageCredit: ipet photo
-imageCreditUrl: https://unsplash.com/@ipet_photo?utm_source=tipspedia&utm_medium=referral
+image: /images/cards/pet-loss-grief-recovery.webp
+imageAlt: 펫로스 극복하는 법, 반려동물을 떠나보낸 뒤 챙길 것
+imageCredit: 팁스피디아 편집부
+imageCreditUrl: https://tipspedia.kr
 ---
 
 펫로스증후군은 반려동물을 떠나보낸 뒤 겪는 상실감과 우울감을 가리키는 표현입니다. 가족을 잃은 것과 다르지 않은 슬픔인데도 주변에서 "동물일 뿐인데"라는 반응을 만나면 슬픔을 온전히 표현하지 못해 더 힘들어지는 경우가 많습니다. 오랜 시간 함께 지낸 존재를 잃은 상실감은 사람과의 이별 못지않게 크고 깊을 수 있다는 것을 스스로 먼저 인정하는 것에서 회복이 조금씩 시작됩니다.

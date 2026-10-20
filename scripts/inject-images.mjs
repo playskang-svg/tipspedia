@@ -144,3 +144,4 @@ imageCreditUrl: ${imgData.imageCreditUrl}`;
 }
 
 console.log(`\n총 ${count}개 파일에 이미지 메타데이터 주입 완료!`);
+

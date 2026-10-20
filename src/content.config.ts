@@ -30,10 +30,10 @@ const posts = defineCollection({
     draft: z.coerce.boolean().default(false),
     noindex: z.coerce.boolean().default(false),
     lead: z.coerce.boolean().default(false),
-    image: z.url().optional(),
+    image: z.string().optional(),
     imageAlt: z.string().optional(),
     imageCredit: z.string().optional(),
-    imageCreditUrl: z.url().optional(),
+    imageCreditUrl: z.string().optional(),
     // phishing
     pattern: z.string().optional(),
     response: z.string().optional(),

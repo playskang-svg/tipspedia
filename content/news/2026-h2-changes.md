@@ -11,10 +11,10 @@ tags: 하반기 달라지는 제도, 단기 육아휴직, 다자녀 통행료 �
 keyword: 하반기 달라지는 제도
 type: 제도
 source: 재정경제부·국토교통부·고용노동부·교육부·성평등가족부·행정안전부
-image: https://images.unsplash.com/photo-1506784365847-bbad939e9335
-imageAlt: 하반기 주요 일정과 정책 제도가 표기된 데스크 캘린더와 메모장
-imageCredit: Behnam Norouzi
-imageCreditUrl: https://unsplash.com/@benthursday?utm_source=tipspedia&utm_medium=referral
+image: /images/cards/2026-h2-changes.webp
+imageAlt: 2026 하반기 달라지는 제도 8가지, 가계에 닿는 것만
+imageCredit: 팁스피디아 편집부
+imageCreditUrl: https://tipspedia.kr
 ---
 
 재정경제부 「2026년 하반기부터 이렇게 달라집니다」에서 가계와 생활에 직접 닿는 제도 8가지를 골라 정리했습니다. 학자금대출 이자면제·다자녀 통행료 할인·단기 육아휴직 3가지는 이미 시작됐고, 나머지 5가지는 9~11월에 시행됩니다. 자동으로 적용되는 것과 직접 신청해야 받는 것이 나뉘니 아래 표부터 확인하세요.

@@ -9,10 +9,10 @@ summary: 흩어진 계좌는 어카운트인포(계좌통합관리서비스)에�
 keyline: 1년 무거래·100만 원 이하 계좌는 온라인으로 해지·잔고이전
 tags: 휴면계좌, 휴면예금, 계좌통합관리, 어카운트인포, 서민금융진흥원
 keyword: 휴면계좌찾기
-image: https://images.unsplash.com/photo-1559526324-593bc073d938
-imageAlt: 책상 위에 놓인 노란 돼지저금통과 잠들어 있던 잔고 동전들
-imageCredit: Fabian Blank
-imageCreditUrl: https://unsplash.com/@blankerfaeb?utm_source=tipspedia&utm_medium=referral
+image: /images/cards/dormant-account-search.webp
+imageAlt: 휴면계좌 찾기, 휴면예금·거래중지 구분과 100만원 잔고이전
+imageCredit: 팁스피디아 편집부
+imageCreditUrl: https://tipspedia.kr
 ---
 
 오래 잊고 있던 휴면계좌를 찾으려면 금융결제원 계좌통합관리서비스(어카운트인포)에서 은행·상호금융·저축은행·증권사 계좌를 한 번에 조회하면 됩니다. 1년 넘게 입출금이 없고 잔고가 100만 원 이하인 계좌는 그 자리에서 해지하고 남은 돈을 본인 계좌로 옮길 수 있습니다. 소멸시효가 지나 서민금융진흥원으로 넘어간 휴면예금은 '휴면예금 찾아줌'이나 어카운트인포의 휴면예금 메뉴에서 따로 찾습니다.
