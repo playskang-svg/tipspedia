@@ -9,10 +9,10 @@ summary: 소비자분쟁해결기준은 공정위가 고시한 품목별 환불�
 keyline: 강제력은 없는 권고 기준, 협상 전에 내 품목 기준부터 찾기
 tags: 소비자분쟁해결기준, 환불규정, 청약철회, 교환 환불 기준, 한국소비자원 피해구제
 keyword: 소비자분쟁해결기준
-image: /images/cards/consumer-dispute-standard.webp
-imageAlt: 소비자분쟁해결기준 찾는 법, 환불규정 협상에 쓰는 순서
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/consumer-dispute-standard.webp
+imageAlt: 공정한 소비자 분쟁 해결과 법적 기준을 상징하는 실사
+imageCredit: Unsplash
+imageCreditUrl: https://images.unsplash.com/photo-1741851360205-2c2edc13c04e
 ---
 
 소비자분쟁해결기준은 공정거래위원회가 고시한 품목별 환불·교환·배상 기준으로, 판매자와 협상하거나 한국소비자원 피해구제를 받을 때 쓰는 잣대입니다. 법처럼 강제되는 규정이 아니라, 당사자가 따로 정한 해결 방법이 없을 때 합의와 권고의 기준이 됩니다. 내 품목의 기준은 국가법령정보센터의 고시 별표나 한국소비자원 누리집에서 찾을 수 있습니다.

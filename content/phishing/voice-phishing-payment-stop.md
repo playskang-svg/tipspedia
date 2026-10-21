@@ -12,10 +12,10 @@ keyword: 보이스피싱
 pattern: 검찰·금감원·금융회사 직원을 사칭하거나 대출·환급을 미끼로 사기범 계좌에 돈을 보내게 한다
 response: 112나 돈을 보낸·받은 금융회사 콜센터에 지급정지를 요청하고, 3영업일 안에 피해구제신청서와 신분증 사본을 낸다
 report: 경찰 112 · 경찰청 통합대응단 1394 · 금감원 1332 · 돈을 보낸·받은 금융회사 콜센터
-image: /images/cards/voice-phishing-payment-stop.webp
-imageAlt: 보이스피싱 송금했다면 지급정지부터, 피해구제·환급 순서
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/voice-phishing-payment-stop.webp
+imageAlt: 금융기관 ATM 단말기 및 긴급 지급정지 실사
+imageCredit: Unsplash
+imageCreditUrl: https://images.unsplash.com/photo-1706534267290-281a6647d56d
 ---
 
 보이스피싱으로 돈을 보냈다면 곧바로 112나 돈을 보낸·받은 금융회사 콜센터에 전화해 사기범 계좌의 지급정지를 요청하세요. 전화로 피해구제를 신청했다면 3영업일 안에 피해구제신청서와 신분증 사본을 금융회사에 내야 합니다. 이후 환급은 통신사기피해환급법에 따라 금융감독원의 채권소멸 공고와 환급금 결정 절차로 진행됩니다.

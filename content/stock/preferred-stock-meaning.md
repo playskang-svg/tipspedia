@@ -1,5 +1,5 @@
 ---
-title: 우선주 뜻, "우"가 붙은 종목은 뭐가 다를까? 상법과 공시로 확인하는 보통주와의 차이
+title: 우선주 뜻, '우'가 붙은 종목은 뭐가 다를까? 상법과 공시로 확인하는 보통주와의 차이
 slug: preferred-stock-meaning
 desk: stock
 category: 용어
@@ -10,10 +10,10 @@ keyline: 우선주의 조건은 이름이 아니라 회사 정관이 정합니�
 tags: 우선주, 보통주, 종류주식, 무의결권, 정관
 keyword: 우선주뜻
 source: 국가법령정보센터(상법), 금융감독원 전자공시시스템(DART)
-image: /images/cards/preferred-stock-meaning.webp
-imageAlt: 우선주 뜻, 보통주와 배당·의결권이 어떻게 다른가
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/preferred-stock-meaning.webp
+imageAlt: 기업 재무제표와 투자 보고서 분석 실사
+imageCredit: Unsplash (Austin Distel)
+imageCreditUrl: https://images.unsplash.com/photo-1559526324-4b87b5e36e44
 ---
 
 같은 회사인데 종목이 두 개입니다. 하나는 회사 이름 그대로, 다른 하나는 뒤에 "우"가 붙어 있습니다.

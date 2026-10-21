@@ -9,11 +9,11 @@ summary: 2025년 건강보험 본인부담금이 개인별 상한액을 넘었�
 keyline: 2025년 병원비 상한 넘은 돈, 안내문 받았다면 바로 신청하세요
 tags: 병원비 환급금, 본인부담상한제, 사후환급금, 건강보험 환급금, 지급동의계좌
 keyword: 병원비환급금조회
-image: /images/cards/health-insurance-refund.webp
-imageAlt: 병원비 환급금 조회 2026, 본인부담상한제 사후환급금 받는 법
+image: /images/posts/health-insurance-refund.webp
+imageAlt: 병원비 영수증과 계산기로 정산하는 환급금 실사
 lead: true
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+imageCredit: Unsplash (Towfiqu barbhuiya)
+imageCreditUrl: https://images.unsplash.com/photo-1625980344922-a4df108b2bd0
 ---
 
 2025년 한 해 동안 낸 건강보험 본인부담금이 소득 수준에 따라 정해진 상한액을 넘었다면, 넘은 금액을 국민건강보험공단에서 돌려받을 수 있습니다. 공단은 2026년 8월 31일부터 대상자에게 지급신청 안내문을 보내고 있습니다. 안내를 받았다면 공단 누리집, 건강보험25시 앱, 고객센터(1577-1000)에서 조회하고 본인 명의 계좌로 신청하면 됩니다.

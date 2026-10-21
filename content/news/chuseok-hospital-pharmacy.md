@@ -11,10 +11,10 @@ tags: 추석 연휴 병원, 추석 문여는 약국, 휴일지킴이약국, 달�
 keyword: 추석 연휴 병원
 type: 명절
 source: 보건복지부·중앙응급의료센터
-image: /images/cards/chuseok-hospital-pharmacy.webp
-imageAlt: 추석 연휴 병원·약국 문 여는 곳 찾는 법 (2026)
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/chuseok-hospital-pharmacy.webp
+imageAlt: 명절 연휴 당번 약국과 의약품 진열대 실사
+imageCredit: Unsplash
+imageCreditUrl: https://images.unsplash.com/photo-1708758308011-ed8f5e3b4ca3
 ---
 
 2026년 추석 연휴는 9월 24일(목)부터 27일(일)까지 나흘입니다. 이 기간에 문 여는 병원과 약국은 응급의료포털([www.e-gen.or.kr](https://www.e-gen.or.kr/)), '응급똑똑'·'응급의료정보제공' 앱, 보건복지상담센터 129, 시·도 콜센터 120에서 찾을 수 있습니다. 증상이 가벼우면 가까운 동네 병·의원을 먼저 찾고, 가기 전에 반드시 전화로 문을 여는지 확인하세요.

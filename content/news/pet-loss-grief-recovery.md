@@ -11,10 +11,10 @@ summary: 반려동물이 죽은 뒤 법적으로 가능한 사체 처리 방법,
 keyline: 슬픔 속에서도 30일 안에 해야 하는 일이 하나 있습니다
 tags: 펫로스, 반려동물사체처리, 동물장묘업, 동물등록말소, 정신건강상담
 keyword: 펫로스극복
-image: /images/cards/pet-loss-grief-recovery.webp
-imageAlt: 반려동물을 떠나보낸 뒤 가장 먼저 할 일
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/pet-loss-grief-recovery.webp
+imageAlt: 따뜻한 온기를 나누며 휴식하는 반려견과 펫로스 극복 실사
+imageCredit: Unsplash (Marek Szturc)
+imageCreditUrl: https://images.unsplash.com/photo-1543466835-00a7907e9de1
 ---
 
 반려동물이 눈을 감은 날, 머릿속은 하얘지는데 현실적인 질문이 한꺼번에 밀려옵니다.

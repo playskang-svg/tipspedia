@@ -9,10 +9,10 @@ summary: 헬스장·필라테스를 중도 해지하면 실제 낸 이용료에�
 keyline: 낸 돈에서 쓴 만큼과 위약금 10%, 먹튀엔 할부 항변권
 tags: 헬스장환불, 필라테스환불, 헬스장먹튀, 할부 항변권, 체육시설 위약금
 keyword: 헬스장환불
-image: /images/cards/gym-pilates-refund.webp
-imageAlt: 헬스장 환불 계산법, 위약금 10%·일할 공제와 필라테스 기준
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/gym-pilates-refund.webp
+imageAlt: 피트니스 헬스장 덤벨과 운동 기구 중도 해지 환불 실사
+imageCredit: Unsplash
+imageCreditUrl: https://images.unsplash.com/photo-1638536532686-d610adfc8e5c
 ---
 
 헬스장이나 필라테스를 중간에 그만두면 실제로 낸 이용료에서 이미 지난 일수(횟수제는 이용 횟수)만큼의 금액과 이용료의 10%인 위약금을 빼고 돌려받습니다. 회원권은 방문판매법상 '계속거래'라서 이벤트가로 샀든 양도받았든 계약기간 중 언제든 해지할 수 있습니다. 갑작스러운 폐업, 이른바 '먹튀'에 대비하려면 20만원 이상은 신용카드 3개월 이상 할부로 결제해 두라고 한국소비자원은 권합니다.

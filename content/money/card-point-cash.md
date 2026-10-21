@@ -9,10 +9,10 @@ summary: 여러 카드사에 흩어진 포인트는 여신금융협회 카드포
 keyline: 대표 포인트는 1포인트부터 1원으로, 본인 계좌에 무료 입금
 tags: 카드포인트, 카드포인트 조회, 포인트 현금화, 어카운트인포, 여신금융협회
 keyword: 카드포인트조회
-image: /images/cards/card-point-cash.webp
-imageAlt: 카드포인트 조회 한 번에, 흩어진 포인트 현금으로 바꾸는 법
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/card-point-cash.webp
+imageAlt: 다양한 신용카드와 포인트 현금화 실사
+imageCredit: Unsplash (CardMapr.nl)
+imageCreditUrl: https://images.unsplash.com/photo-1646992914433-de93d0d06c98
 ---
 
 여러 카드사에 흩어진 포인트는 여신금융협회 '카드포인트 통합조회·계좌입금 서비스'나 금융결제원 '어카운트인포'에서 한 번에 조회할 수 있습니다. 카드사마다 정해진 대표 포인트는 1포인트=1원으로, 1포인트부터 본인 명의 계좌에 입금받을 수 있습니다. 두 서비스 모두 무료이고 본인 인증만 거치면 됩니다.

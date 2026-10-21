@@ -10,10 +10,10 @@ keyline: 소유하지 않은 주식을 먼저 파는 거래, 법은 이렇게 �
 tags: 공매도, 차입공매도, 무차입공매도, 대차거래, 순보유잔고
 keyword: 공매도뜻
 source: 국가법령정보센터(자본시장법), 금융위원회, 한국거래소
-image: /images/cards/short-selling-meaning.webp
-imageAlt: 공매도 뜻, 내 주식이 떨어질 때 왜 이 말이 나올까
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/short-selling-meaning.webp
+imageAlt: 주식 시장 하락 캔들스틱 차트 실사
+imageCredit: Unsplash (Maxim Hopman)
+imageCreditUrl: https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3
 ---
 
 보유 종목이 갑자기 빠진 날, 뉴스 제목에 "공매도"라는 단어가 붙어 있으면 괜히 더 불안해집니다.

@@ -10,10 +10,10 @@ keyline: 배당은 약속이 아니라 결정입니다. 결정은 공시에 남�
 tags: 배당주, 배당수익률, 배당기준일, 분기배당, 배당소득세
 keyword: 배당주뜻
 source: 국가법령정보센터(상법·자본시장법·소득세법), 금융감독원 전자공시시스템(DART)
-image: /images/cards/dividend-stock-meaning.webp
-imageAlt: 배당주 뜻, 배당금은 언제 정해지고 언제 들어올까
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/dividend-stock-meaning.webp
+imageAlt: 동전과 저축 새싹으로 나타낸 배당 투자 결실 실사
+imageCredit: Unsplash (Micheile Henderson)
+imageCreditUrl: https://images.unsplash.com/photo-1579621970563-ebec7560ff3e
 ---
 
 "배당 많이 주는 주식이래요"라는 말을 듣고 계좌에 넣어 둔 적이 있다면, 한 번쯤 이런 생각이 듭니다.

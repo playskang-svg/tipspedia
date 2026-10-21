@@ -12,10 +12,10 @@ keyword: 경력증명서서식
 where: 근무했던 회사, 폐업 시 국민연금·근로복지·건강보험공단
 cost: 공단 대체 서류 3종 무료(정부24 안내, 2026년 9월)
 need: 회사에 요청할 기재 항목, 대체 서류는 본인 인증 또는 신분증
-image: /images/cards/career-certificate.webp
-imageAlt: 경력증명서 서식과 발급 방법, 회사가 폐업했을 때 대체 서류
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/career-certificate.webp
+imageAlt: 정갈한 서류철과 펜으로 작성된 경력증명서 실사
+imageCredit: Unsplash (Kelly Sikkema)
+imageCreditUrl: https://images.unsplash.com/photo-1554224155-8d04cb21cd6c
 ---
 
 경력증명서는 근로기준법이 '사용증명서'라고 부르는 서류이고, 일했던 회사가 발급합니다. 30일 이상 계속 일했다면 퇴직 후 3년 안에 청구할 수 있고, 회사는 요청받은 항목만 사실대로 적어 즉시 내줘야 합니다. 회사가 폐업했거나 연락이 닿지 않으면 국민연금·고용보험·건강보험 가입 이력 서류로 근무 사실을 보여 줄 수 있습니다.

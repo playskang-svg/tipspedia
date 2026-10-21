@@ -10,10 +10,10 @@ keyline: 지수를 따라가는 펀드를 거래소에 올려 둔 것, 그래서
 tags: ETF, 상장지수펀드, NAV, 괴리율, 추적오차율
 keyword: ETF뜻
 source: 국가법령정보센터(자본시장법·소득세법 시행령), 한국거래소(KRX)
-image: /images/cards/etf-meaning.webp
-imageAlt: ETF 뜻, 펀드인데 왜 주식처럼 거래될까
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/etf-meaning.webp
+imageAlt: 다양한 지수와 주식 차트 분석 모니터 화면 실사
+imageCredit: Unsplash (Nicholas Cappello)
+imageCreditUrl: https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f
 ---
 
 증권 앱에서 ETF를 검색하면 종목 코드도 있고 호가창도 있습니다. 그런데 이름에는 "펀드"라는 말이 붙어 있습니다.

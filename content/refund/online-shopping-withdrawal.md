@@ -9,10 +9,10 @@ summary: 쇼핑몰 같은 통신판매는 상품을 받은 날부터 7일 안이
 keyline: 변심 7일은 내 부담, 광고와 다르면 판매자 부담
 tags: 청약철회, 온라인쇼핑 반품, 반품 배송비, 전자상거래법, 환불 3영업일
 keyword: 청약철회
-image: /images/cards/online-shopping-withdrawal.webp
-imageAlt: 온라인 쇼핑 청약철회 7일, 단순 변심 반품 배송비는 누가 낼까
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/online-shopping-withdrawal.webp
+imageAlt: 스마트폰 온라인 쇼핑 결제 및 반품 청약철회 실사
+imageCredit: Unsplash (Blake Wisz)
+imageCreditUrl: https://images.unsplash.com/photo-1556742049-0a67c5574f73
 ---
 
 쇼핑몰이나 앱에서 산 물건은 상품을 받은 날부터 7일 안이면 마음이 바뀌어도 청약철회(반품과 환불 요구)를 할 수 있고, 이때 돌려보내는 배송비는 소비자가 부담합니다. 받은 상품이 광고나 계약 내용과 다르면 받은 날부터 3개월, 그 사실을 안 날부터 30일 안에 철회할 수 있고 이때는 반품 비용을 판매자가 냅니다. 판매자는 상품을 돌려받은 날부터 3영업일 안에 대금을 환급해야 합니다. 어떤 경우에 반품이 막히는지까지 알아 두면 "개봉했으니 안 된다"는 말에 바로 대응할 수 있습니다.

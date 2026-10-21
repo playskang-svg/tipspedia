@@ -11,10 +11,10 @@ summary: 동물학대가 법적으로 무엇인지, 법이 정한 신고처와 �
 keyline: 신고처는 법에 정해져 있고, 신고한 사람의 신분은 법이 보장합니다
 tags: 동물학대신고, 동물보호법, 유기동물, 동물보호센터, 동물학대처벌
 keyword: 동물학대신고
-image: /images/cards/animal-abuse-report.webp
-imageAlt: 동물학대를 봤다면 어디에 신고할까
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/animal-abuse-report.webp
+imageAlt: 공원에서 건강하고 활기차게 뛰노는 반려견 실사
+imageCredit: Unsplash (Alvan Nee)
+imageCreditUrl: https://images.unsplash.com/photo-1548199973-03cce0bbc87b
 ---
 
 산책로에서 목줄에 묶인 채 며칠째 물그릇도 없이 앉아 있는 개를 본 적이 있나요?

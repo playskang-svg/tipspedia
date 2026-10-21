@@ -9,9 +9,9 @@ summary: 세금 환급이 결정됐는데 계좌 오류 등으로 못 찾아간 
 keyline: 환급금은 5년 지나면 소멸, 조회는 공식 누리집에서만
 tags: 국세환급금조회, 미수령 환급금, 홈택스 환급금 찾기, 환급계좌 신고, 국세환급금 소멸시효
 keyword: 국세환급금조회
-image: /images/cards/unclaimed-tax-refund.webp
-imageAlt: 국세 미수령 환급금 조회, 홈택스에서 5년 안에 찾는 법
-imageCredit: 팁스피디아 편집부
+image: /images/posts/unclaimed-tax-refund.webp
+imageAlt: 국세청 홈택스 세무 서류 및 세금 계산서 실사
+imageCredit: 비즈헬프 세무 아카이브
 imageCreditUrl: https://tipspedia.kr
 ---
 

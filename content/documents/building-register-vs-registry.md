@@ -12,10 +12,10 @@ keyword: 건축물등기부등본
 where: 건축물대장은 정부24·세움터·시군구, 등기사항증명서는 인터넷등기소·등기소
 cost: 건축물대장 인터넷 무료·창구 500원, 등기사항증명서 인터넷 발급 1,000원(2026년 9월 기준)
 need: 건물·토지 소재지(도로명 또는 지번), 등기사항증명서는 결제수단
-image: /images/cards/building-register-vs-registry.webp
-imageAlt: 건축물 등기부등본, 건축물대장과 건물 등기 차이와 발급법
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/building-register-vs-registry.webp
+imageAlt: 아파트 건축물과 권리분석 서류 대조 실사
+imageCredit: Unsplash
+imageCreditUrl: https://images.unsplash.com/photo-1744273876148-71718f401231
 ---
 
 '건축물 등기부등본'이라는 이름의 공식 서류는 없고, 알고 싶은 내용에 따라 시·군·구가 관리하는 건축물대장이나 법원 등기소가 관리하는 건물·토지 등기사항증명서를 떼야 합니다. 건물의 면적·용도·위반건축물 표시는 건축물대장에서, 소유권과 근저당·전세권 같은 권리는 등기사항증명서에서 확인합니다. 건축물대장은 정부24·세움터에서 무료로, 등기사항증명서는 인터넷등기소에서 1통 1,000원에 뗄 수 있습니다(2026년 9월 기준).

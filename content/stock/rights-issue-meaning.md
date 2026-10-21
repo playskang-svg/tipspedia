@@ -10,10 +10,10 @@ keyline: 유상증자는 좋고 나쁨이 아니라 "누구에게, 얼마에, �
 tags: 유상증자, 신주발행, 주주배정, 제3자배정, 권리락
 keyword: 유상증자뜻
 source: 국가법령정보센터(상법·자본시장법), 금융감독원 전자공시시스템(DART), 한국거래소
-image: /images/cards/rights-issue-meaning.webp
-imageAlt: 유상증자 뜻, 보유 종목에서 공시가 뜨면 무엇부터 봐야 할까
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/rights-issue-meaning.webp
+imageAlt: 노트북으로 확인하는 유상증자 및 주식 시장 거래 실사
+imageCredit: Unsplash (Rubaitul Azad)
+imageCreditUrl: https://images.unsplash.com/photo-1642543492481-44e81e3914a7
 ---
 
 보유한 종목에 "유상증자 결정"이라는 공시가 뜨면 가슴이 철렁합니다.

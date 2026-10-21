@@ -11,10 +11,10 @@ tags: 민방위교육, 민방위 사이버교육, 민방위 연차, 민방위 �
 keyword: 민방위교육
 type: 제도
 source: 행정안전부
-image: /images/cards/civil-defense-training-2026.webp
-imageAlt: 민방위 교육 2026, 연차별 시간과 불참 과태료 10만원 기준
-imageCredit: 팁스피디아 편집부
-imageCreditUrl: https://tipspedia.kr
+image: /images/posts/civil-defense-training-2026.webp
+imageAlt: 2026 민방위 사이버 교육 이수 및 모바일 통지서 실사
+imageCredit: Unsplash
+imageCreditUrl: https://images.unsplash.com/photo-1722074764794-3bd97ff3047c
 ---
 
 2026년 민방위 교육은 편입 1~2년차가 집합교육 4시간, 3~4년차가 사이버교육 2시간, 5년차 이상이 사이버교육 1시간입니다. 교육 날짜와 사이버교육 사이트는 시·군·구마다 달라서, 휴대전화나 우편으로 받은 교육 통지서를 기준으로 움직여야 합니다. 정해진 날 빠졌다면 보충교육을 받으면 되고, 보충교육까지 빠지면 과태료 대상이 됩니다.
