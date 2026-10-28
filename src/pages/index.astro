@@ -60,6 +60,15 @@ const INFORMATION_CATEGORIES = [
   },
 ];
 
+// 바로 쓰는 생활 계산기 (tools.tipspedia.kr) — 정적 링크로 둬야 검색엔진이 따라간다
+const LIFE_TOOLS = [
+  { emoji: "📅", title: "다음 연휴 D-day", desc: "2026·2027 공휴일과 대체공휴일 기준, 연차 하루 끼우면 며칠 쉬는지 바로 계산합니다.", keywords: "공휴일 · 연차 · 황금연휴", href: "https://tools.tipspedia.kr/life/holiday-dday/" },
+  { emoji: "🧾", title: "더치페이 정산", desc: "술 안 마신 사람 빼기, 먼저 낸 사람 여러 명까지. 누가 누구에게 얼마 보내면 끝나는지 정리합니다.", keywords: "N빵 · 회식 정산 · 송금표", href: "https://tools.tipspedia.kr/life/split-bill/" },
+  { emoji: "💸", title: "월급날까지 하루 예산", desc: "잔액에서 나갈 돈을 빼고 남은 날로 나눠 오늘 써도 되는 금액을 알려줍니다.", keywords: "생활비 · 가계부 · 하루 예산", href: "https://tools.tipspedia.kr/life/daily-budget/" },
+  { emoji: "♻️", title: "분리배출 검색", desc: "치킨 상자, 즉석밥 용기, 보조배터리처럼 헷갈리는 120가지 품목 버리는 법을 검색합니다.", keywords: "재활용 · 종량제 · 폐건전지", href: "https://tools.tipspedia.kr/life/recycle-search/" },
+  { emoji: "🥚", title: "음식 보관기간", desc: "달걀·두부·남은 밥까지 100가지 음식의 냉장·냉동 기간과 남은 일수를 계산합니다.", keywords: "소비기한 · 냉장 · 냉동", href: "https://tools.tipspedia.kr/life/food-storage/" },
+];
+
 // 생활 속 돈과 권리 자주 묻는 질문 FAQ 5선
 const TIPS_FAQS = [
   {
@@ -188,6 +197,38 @@ const TIPS_FAQS = [
               </span>
             </a>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-1. 바로 쓰는 생활 계산기 -->
+    <section class="information-category-section" id="tools">
+      <div class="container-luxury">
+        <div class="information-category-heading">
+          <span class="section-kicker">Everyday Calculators</span>
+          <h2 class="section-title">바로 쓰는 생활 계산기</h2>
+          <p class="section-desc">
+            읽고 끝나는 정보 말고, 내 숫자를 넣으면 답이 나오는 도구입니다. 회원가입 없이 바로 쓸 수 있어요.
+          </p>
+        </div>
+
+        <div class="information-category-grid">
+          {LIFE_TOOLS.map(tool => (
+            <a href={tool.href} class="information-category-card">
+              <div class="information-category-icon icon-blue-light" aria-hidden="true" style="font-size:24px">{tool.emoji}</div>
+              <span class="information-category-keywords">{tool.keywords}</span>
+              <strong>{tool.title}</strong>
+              <p>{tool.desc}</p>
+              <span class="information-category-link">계산해 보기 →</span>
+            </a>
+          ))}
+          <a href="https://tools.tipspedia.kr/" class="information-category-card">
+            <div class="information-category-icon icon-indigo" aria-hidden="true" style="font-size:24px">🧰</div>
+            <span class="information-category-keywords">퇴직 · 사업자 · 건강 · 여행 · 반려동물</span>
+            <strong>전체 계산기 30개</strong>
+            <p>실업급여, 퇴직금, 부가세, 영양제 시간표, 환전 비교, 강아지 나이까지 분야별 도구를 모아 두었습니다.</p>
+            <span class="information-category-link">전체 도구 보기 →</span>
+          </a>
         </div>
       </div>
     </section>
