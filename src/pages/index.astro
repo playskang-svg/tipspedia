@@ -60,13 +60,12 @@ const INFORMATION_CATEGORIES = [
   },
 ];
 
-// 바로 쓰는 생활 계산기 (tools.tipspedia.kr) — 정적 링크로 둬야 검색엔진이 따라간다
+// 바로 쓰는 생활 도구 (tools.tipspedia.kr) — 정적 링크로 둬야 검색엔진이 따라간다
 const LIFE_TOOLS = [
-  { emoji: "📅", title: "다음 연휴 D-day", desc: "2026·2027 공휴일과 대체공휴일 기준, 연차 하루 끼우면 며칠 쉬는지 바로 계산합니다.", keywords: "공휴일 · 연차 · 황금연휴", href: "https://tools.tipspedia.kr/life/holiday-dday/" },
-  { emoji: "🧾", title: "더치페이 정산", desc: "술 안 마신 사람 빼기, 먼저 낸 사람 여러 명까지. 누가 누구에게 얼마 보내면 끝나는지 정리합니다.", keywords: "N빵 · 회식 정산 · 송금표", href: "https://tools.tipspedia.kr/life/split-bill/" },
-  { emoji: "💸", title: "월급날까지 하루 예산", desc: "잔액에서 나갈 돈을 빼고 남은 날로 나눠 오늘 써도 되는 금액을 알려줍니다.", keywords: "생활비 · 가계부 · 하루 예산", href: "https://tools.tipspedia.kr/life/daily-budget/" },
-  { emoji: "♻️", title: "분리배출 검색", desc: "치킨 상자, 즉석밥 용기, 보조배터리처럼 헷갈리는 120가지 품목 버리는 법을 검색합니다.", keywords: "재활용 · 종량제 · 폐건전지", href: "https://tools.tipspedia.kr/life/recycle-search/" },
-  { emoji: "🥚", title: "음식 보관기간", desc: "달걀·두부·남은 밥까지 100가지 음식의 냉장·냉동 기간과 남은 일수를 계산합니다.", keywords: "소비기한 · 냉장 · 냉동", href: "https://tools.tipspedia.kr/life/food-storage/" },
+  { emoji: "📅", title: "다음 연휴 D-day", desc: "2026·2027 공휴일과 대체공휴일 기준, 연차 하루 끼우면 며칠 쉬는지 바로 계산합니다.", href: "https://tools.tipspedia.kr/life/holiday-dday/" },
+  { emoji: "🧾", title: "더치페이 정산", desc: "술 안 마신 사람 빼기, 먼저 낸 사람 여러 명까지. 누가 누구에게 얼마 보내면 끝나는지 정리합니다.", href: "https://tools.tipspedia.kr/life/split-bill/" },
+  { emoji: "♻️", title: "분리배출 검색", desc: "치킨 상자, 즉석밥 용기, 보조배터리처럼 헷갈리는 120가지 품목 버리는 법을 검색합니다.", href: "https://tools.tipspedia.kr/life/recycle-search/" },
+  { emoji: "🥚", title: "음식 보관기간", desc: "달걀·두부·남은 밥까지 100가지 음식의 냉장·냉동 기간과 남은 일수를 계산합니다.", href: "https://tools.tipspedia.kr/life/food-storage/" },
 ];
 
 // 생활 속 돈과 권리 자주 묻는 질문 FAQ 5선
@@ -96,7 +95,7 @@ const TIPS_FAQS = [
 
 <Layout
   title="팁스피디아 · 꿀팁 인사이트 — 생활꿀팁·생활정보 뉴스룸"
-  description="숨은 환급금 조회부터 소비자 환불·보상 기준, 보이스피싱 피해 대처, 무인민원 발급까지 몰라서 놓치기 쉬운 돈과 권리를 공식 출처로 확인하는 다크 블루 럭셔리 생활 백과."
+  description="숨은 환급금 조회부터 소비자 환불·보상 기준, 보이스피싱 피해 대처, 무인민원 발급까지 공식 출처로 확인하고 무료 생활 도구로 바로 계산해 보세요."
 >
   <Header />
 
@@ -136,6 +135,57 @@ const TIPS_FAQS = [
             <strong>0원</strong>
             <span>무료 조회 창구 안내</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 바로 써보는 생활 도구 -->
+    <section class="tools-showcase" id="tools" aria-labelledby="tools-showcase-title">
+      <div class="container-luxury">
+        <div class="tools-showcase-heading">
+          <div>
+            <span class="section-kicker">Tipspedia Tools · 무료 생활 도구</span>
+            <h2 id="tools-showcase-title">읽었다면, 이제 바로 써보세요.</h2>
+            <p>월급날까지 쓸 돈부터 다음 연휴, 더치페이까지. 일상에서 궁금한 답을 직접 계산하고 확인할 수 있습니다.</p>
+          </div>
+          <a class="tools-showcase-all" href="https://tools.tipspedia.kr/">생활 도구 30개 모두 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="tools-showcase-feature">
+          <div class="tools-showcase-story">
+            <img src="/images/tools-daily-budget.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="가계부와 카드, 지갑이 놓인 책상" />
+            <div class="tools-showcase-story-copy">
+              <span>01 / MONEY</span>
+              <h3>월급날까지,<br />하루 얼마 써도 될까?</h3>
+              <p>통장 잔액에서 꼭 나갈 돈을 먼저 빼고, 남은 날에 나누어 보세요.</p>
+            </div>
+          </div>
+
+          <div class="tools-budget-preview" id="budget-preview">
+            <div class="tools-budget-topline"><span>하루 예산 계산 · 간단 미리보기</span><span aria-hidden="true">💸</span></div>
+            <div class="tools-budget-fields">
+              <label>지금 쓸 수 있는 잔액 <span>원</span><input id="budget-balance" type="number" min="0" step="1000" value="480000" inputmode="numeric" /></label>
+              <label>월급날 전 고정지출 <span>원</span><input id="budget-fixed" type="number" min="0" step="1000" value="120000" inputmode="numeric" /></label>
+              <label>월급일까지 남은 날 <span>일</span><input id="budget-days" type="number" min="1" max="365" step="1" value="12" inputmode="numeric" /></label>
+            </div>
+            <div class="tools-budget-result" role="status" aria-live="polite">
+              <span>오늘부터 하루 예산</span>
+              <output id="budget-result" for="budget-balance budget-fixed budget-days">30,000원</output>
+              <small id="budget-detail">360,000원을 12일 동안 나눠 쓸 수 있어요.</small>
+            </div>
+            <a href="https://tools.tipspedia.kr/life/daily-budget/" class="tools-budget-link">월급일을 넣고 자세히 계산하기 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="tools-quick-links" aria-label="추천 생활 도구">
+          {LIFE_TOOLS.map((tool, index) => (
+            <a href={tool.href} class="tools-quick-link">
+              <span class="tools-quick-number">0{index + 2}</span>
+              <span class="tools-quick-icon" aria-hidden="true">{tool.emoji}</span>
+              <span class="tools-quick-copy"><strong>{tool.title}</strong><small>{tool.desc}</small></span>
+              <span class="tools-quick-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
@@ -197,38 +247,6 @@ const TIPS_FAQS = [
               </span>
             </a>
           ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 2-1. 바로 쓰는 생활 계산기 -->
-    <section class="information-category-section" id="tools">
-      <div class="container-luxury">
-        <div class="information-category-heading">
-          <span class="section-kicker">Everyday Calculators</span>
-          <h2 class="section-title">바로 쓰는 생활 계산기</h2>
-          <p class="section-desc">
-            읽고 끝나는 정보 말고, 내 숫자를 넣으면 답이 나오는 도구입니다. 회원가입 없이 바로 쓸 수 있어요.
-          </p>
-        </div>
-
-        <div class="information-category-grid">
-          {LIFE_TOOLS.map(tool => (
-            <a href={tool.href} class="information-category-card">
-              <div class="information-category-icon icon-blue-light" aria-hidden="true" style="font-size:24px">{tool.emoji}</div>
-              <span class="information-category-keywords">{tool.keywords}</span>
-              <strong>{tool.title}</strong>
-              <p>{tool.desc}</p>
-              <span class="information-category-link">계산해 보기 →</span>
-            </a>
-          ))}
-          <a href="https://tools.tipspedia.kr/" class="information-category-card">
-            <div class="information-category-icon icon-indigo" aria-hidden="true" style="font-size:24px">🧰</div>
-            <span class="information-category-keywords">퇴직 · 사업자 · 건강 · 여행 · 반려동물</span>
-            <strong>전체 계산기 30개</strong>
-            <p>실업급여, 퇴직금, 부가세, 영양제 시간표, 환전 비교, 강아지 나이까지 분야별 도구를 모아 두었습니다.</p>
-            <span class="information-category-link">전체 도구 보기 →</span>
-          </a>
         </div>
       </div>
     </section>
@@ -382,3 +400,37 @@ const TIPS_FAQS = [
 
   <Footer />
 </Layout>
+
+<script>
+  const preview = document.querySelector("#budget-preview");
+  if (preview) {
+    const balanceInput = preview.querySelector<HTMLInputElement>("#budget-balance");
+    const fixedInput = preview.querySelector<HTMLInputElement>("#budget-fixed");
+    const daysInput = preview.querySelector<HTMLInputElement>("#budget-days");
+    const result = preview.querySelector<HTMLOutputElement>("#budget-result");
+    const detail = preview.querySelector<HTMLElement>("#budget-detail");
+    const won = new Intl.NumberFormat("ko-KR");
+
+    const updateBudget = () => {
+      if (!balanceInput || !fixedInput || !daysInput || !result || !detail) return;
+      const balance = Number(balanceInput.value);
+      const fixed = Number(fixedInput.value);
+      const days = Number(daysInput.value);
+      if (!balanceInput.value || !fixedInput.value || !daysInput.value || balance < 0 || fixed < 0 || !Number.isInteger(days) || days < 1) {
+        result.textContent = "입력값을 확인해 주세요";
+        detail.textContent = "잔액·고정지출·남은 날을 입력하면 바로 계산됩니다.";
+        return;
+      }
+      const available = balance - fixed;
+      if (available < 0) {
+        result.textContent = `${won.format(-available)}원 부족`;
+        detail.textContent = "고정지출이 잔액보다 많아요. 지출 계획을 다시 확인해 주세요.";
+        return;
+      }
+      result.textContent = `${won.format(Math.floor(available / days / 100) * 100)}원`;
+      detail.textContent = `${won.format(available)}원을 ${days}일 동안 나눠 쓸 수 있어요.`;
+    };
+
+    preview.addEventListener("input", updateBudget);
+  }
+</script>
