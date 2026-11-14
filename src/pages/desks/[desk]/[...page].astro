@@ -44,6 +44,27 @@ const pageSuffix = page.currentPage > 1 ? ` (${page.currentPage}페이지)` : ""
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>
+    {
+      page.currentPage === 1 && desk.guide && (
+        <section class="border-border mt-10 border-t pt-6" aria-labelledby="desk-guide">
+          <h2 id="desk-guide" class="text-xl font-semibold">{desk.heading} 데스크 읽는 법</h2>
+          {desk.guide.map((para: string) => <p class="mt-3 leading-relaxed">{para}</p>)}
+          {desk.links && desk.links.length > 0 && (
+            <>
+              <h3 class="mt-6 text-lg font-semibold">직접 확인할 공식 창구</h3>
+              <ul class="mt-2 list-disc pl-5">
+                {desk.links.map((l: { label: string; url: string }) => (
+                  <li class="mt-1">
+                    <a href={l.url} class="text-accent hover:underline" target="_blank" rel="noopener">{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <p class="text-muted-foreground mt-4 text-sm">{desk.note}</p>
+        </section>
+      )
+    }
   </Main>
 
   <Pagination {page} />
